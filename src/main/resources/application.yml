@@ -1,0 +1,93 @@
+server:
+  port: 9900
+spring:
+  jpa:
+    show-sql: true          # 打印 SQL 语句（简单版）
+    properties:
+      hibernate:
+        format_sql: true    # 格式化 SQL（美化输出）
+        use_sql_comments: true # 显示注释（如 Hibernate 生成的提示）
+    hibernate:
+      ddl-auto: update  # 自动更新表结构（生产环境慎用）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://47.94.1.227:3306/sec_mon_db?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/sec_mon_db?allowMultiQueries=true&useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: hyh7758258
+  mvc:
+    pathmatch:
+      matching-strategy: ANT_PATH_MATCHER  # 兼容Swagger的路径匹配策略
+  redis:
+    # Redis服务器地址
+    host: localhost
+    # Redis服务器端口
+    port: 6379
+    # Redis密码（如果没有密码则省略）
+    password:
+    # 数据库索引（默认为0）
+    database: 0
+    # 连接超时时间（毫秒）
+    timeout: 3000ms
+    lettuce:
+      pool:
+        # 连接池最大连接数
+        max-active: 8
+        # 连接池最大阻塞等待时间（负数表示没有限制）
+        max-wait: -1ms
+        # 连接池中的最大空闲连接
+        max-idle: 8
+        # 连接池中的最小空闲连接
+        min-idle: 0
+        # 关闭超时时间
+        shutdown-timeout: 100ms
+# 微信小程序配置
+wechat:
+  appid: wxc13628b1b4247201
+  appsecret: 98b4e12e4f370f30aa350b330deffa5d
+  template-id: 0hQsZ0xjZMD35FVV46VVQhzHhmx3DRwzgF5DOLpUrcU
+springfox:
+  documentation:
+    swagger:
+      v2:
+        enabled: true
+# MyBatis配置
+mybatis:
+  # mapper.xml文件存放路径（如果使用XML方式）
+  mapper-locations: classpath:mapper/**/*.xml
+  # 实体类包路径
+  type-aliases-package: com.secmon.secmonnotice.entity
+  configuration:
+    # 开启驼峰命名转换（如数据库字段user_name -> 实体类userName）
+    map-underscore-to-camel-case: true
+    # 日志输出SQL语句（开发环境用）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# MyBatis-Plus配置（如果使用MyBatis-Plus）
+#mybatis-plus:
+#  mapper-locations: classpath*:/mapper/**/*.xml, classpath*:/com/secmon/secmonnotice/**/mapper/*.xml
+#  configuration:
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 打印 SQL 日志（调试用）
+#  global-config:
+#    db-config:
+#      # 主键自增策略
+#      id-type: auto
+#      # 逻辑删除字段名（如果使用）
+#      logic-delete-field: deleted
+logging:
+  level:
+    org.hibernate.SQL: debug      # 记录Hibernate生成的SQL（更详细）
+    org.hibernate.type.descriptor.sql.BasicBinder: trace # 显示SQL参数绑定值
+    root: info  # 根日志级别
+    com.secmon.secmonnotice.user.mapper: DEBUG
+    com.secmon.secmonnotice.alarm.mapper: DEBUG
+    com.secmon.secmonnotice.device.mapper: DEBUG
+    com.secmon.secmonnotice.vendor.mapper: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"  # 控制台输出格式
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"   # 文件输出格式
+  file:
+    name: logs/app.log  # 日志文件路径
+    max-size: 10MB      # 单个文件最大大小
+    max-history: 30     # 保留最近30天的日志
+    total-size-cap: 1GB # 总日志大小限制

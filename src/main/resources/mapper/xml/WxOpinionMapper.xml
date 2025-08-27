@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.secmon.secmonnotice.user.mapper.WxOpinionMapper">
+
+    <!-- 基础字段列表（确保 table.fields 是列表） -->
+    <sql id="Base_Column_List">
+            id,opinion_text, tell, user_id, create_time
+    </sql>
+
+    <!-- 新增记录（静态写法，避免动态问题） -->
+    <insert id="insert" parameterType="com.secmon.secmonnotice.user.entity.WxOpinion"
+            useGeneratedKeys="true"  keyProperty="id" keyColumn="id" >
+        INSERT INTO wx_opinion
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                     opinion_text,
+                     tell,
+                     user_id,
+                     create_time
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+                    #{opinionText},
+                    #{tell},
+                    ${@com.secmon.secmonnotice.utils.login.UserContextUtil@getCurrentUserId()},
+                    #{createTime}
+        </trim>
+    </insert>
+
+    <!-- 更新记录（动态排除 null 字段） -->
+    <update id="updateById" parameterType="com.secmon.secmonnotice.user.entity.WxOpinion">
+        UPDATE wx_opinion
+        <set>
+            <if test="opinionText != null">
+                opinion_text =  #{opinionText},
+            </if>
+            <if test="tell != null">
+                tell =  #{tell},
+            </if>
+            <if test="userId != null">
+                user_id =  #{userId},
+            </if>
+            <if test="createTime != null">
+                create_time =  #{createTime},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 查询单条记录 -->
+    <select id="selectById" resultType="com.secmon.secmonnotice.user.entity.WxOpinion">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_opinion
+        WHERE id =  #{id}
+    </select>
+
+    <!-- deleteById 方法（根据主键删除） -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM  wx_opinion
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询列表（动态条件） -->
+    <select id="selectList" resultType="com.secmon.secmonnotice.user.entity.WxOpinion">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_opinion
+        <where>
+            <if test="param.opinionText != null">
+                AND opinion_text = #{opinionText}
+            </if>
+            <if test="param.tell != null">
+                AND tell = #{tell}
+            </if>
+            <if test="param.userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="param.createTime != null">
+                AND create_time = #{createTime}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.secmon.secmonnotice.user.mapper.WxUserMapper">
+
+    <!-- 基础字段列表（确保 table.fields 是列表） -->
+    <sql id="Base_Column_List">
+            user_id, username, password_hash, openid, role, is_vip, vip_level, vip_expire_time, phone, create_time
+    </sql>
+
+    <!-- 新增记录（静态写法，避免动态问题） -->
+    <insert id="insert" parameterType="com.secmon.secmonnotice.user.entity.WxUser"
+            useGeneratedKeys="true" keyProperty="userId" keyColumn="user_id">
+        INSERT INTO wx_user
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            username,
+            password_hash,
+            openid,
+            is_vip,
+            vip_level,
+            vip_expire_time,
+            role,
+            phone,
+            create_time
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+            #{username},
+            #{passwordHash},
+            #{openid},
+            #{isVip},
+            #{vipLevel},
+            #{vipExpireTime},
+            #{role},
+            #{phone},
+            #{createTime}
+        </trim>
+    </insert>
+
+    <!-- 更新记录（动态排除 null 字段） -->
+    <update id="updateById" parameterType="com.secmon.secmonnotice.user.entity.WxUser">
+        UPDATE wx_user
+        <set>
+            <if test="username != null">
+                username =  #{username},
+            </if>
+            <if test="passwordHash != null">
+                password_hash =  #{passwordHash},
+            </if>
+            <if test="openid != null">
+                openid =  #{openid},
+            </if>
+            <if test="isVip != null">
+                is_vip =  #{isVip},
+            </if>
+            <if test="vipLevel != null">
+                vip_level =  #{vipLevel},
+            </if>
+            <if test="vipExpireTime != null">
+                vip_expire_time =  #{vipExpireTime},
+            </if>
+            <if test="role != null">
+                role =  #{role},
+            </if>
+            <if test="phone != null">
+                phone =  #{phone},
+            </if>
+            <if test="createTime != null">
+                create_time =  #{createTime},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 查询单条记录 -->
+    <select id="selectById" resultType="com.secmon.secmonnotice.user.entity.WxUser">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_user
+        WHERE id =  #{id}
+    </select>
+
+    <!-- deleteById 方法（根据主键删除） -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM  wx_user
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询列表（动态条件） -->
+    <select id="selectList" resultType="com.secmon.secmonnotice.user.entity.WxUser">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_user
+        <where>
+            <if test="param.username != null">
+                AND username = #{username}
+            </if>
+            <if test="param.passwordHash != null">
+                AND password_hash = #{passwordHash}
+            </if>
+            <if test="param.role != null">
+                AND role = #{role}
+            </if>
+            <if test="param.phone != null">
+                AND phone = #{phone}
+            </if>
+            <if test="param.createTime != null">
+                AND create_time = #{createTime}
+            </if>
+        </where>
+    </select>
+    <select id="selectBy" resultType="com.secmon.secmonnotice.user.entity.WxUser">
+        SELECT <include refid="Base_Column_List" />
+        from wx_user
+        <where>
+            <if test="phone != null">
+                AND phone = #{phone}
+            </if>
+            <if test="openid != null">
+                AND openid = #{openid}
+            </if>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+        </where>
+    </select>
+    <select id="vipUser" resultType="com.secmon.secmonnotice.user.entity.WxUser">
+        SELECT is_vip, vip_level, vip_expire_time,is_expire_soon
+        from wx_user
+        <where>
+            <if test="phone != null">
+                AND phone = #{phone}
+            </if>
+            <if test="openid != null">
+                AND openid = #{openid}
+            </if>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+        </where>
+    </select>
+</mapper>

@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.secmon.secmonnotice.user.mapper.WxVipPackageMapper">
+
+    <!-- 基础字段列表（确保 table.fields 是列表） -->
+    <sql id="Base_Column_List">
+            package_id, package_name, package_code, level, price, duration_days, description, rights, is_available, sort_order, create_time, update_time
+    </sql>
+
+    <!-- 新增记录（静态写法，避免动态问题） -->
+    <insert id="insert" parameterType="com.secmon.secmonnotice.user.entity.WxVipPackage"
+            useGeneratedKeys="true"  keyProperty="id" keyColumn="id" >
+        INSERT INTO wx_vip_package
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                                         package_name,
+                     package_code,
+                     level,
+                     price,
+                     duration_days,
+                     description,
+                     rights,
+                     is_available,
+                     sort_order,
+                     create_time,
+                     update_time
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+                                        #{packageName},
+                    #{packageCode},
+                    #{level},
+                    #{price},
+                    #{durationDays},
+                    #{description},
+                    #{rights},
+                    #{isAvailable},
+                    #{sortOrder},
+                    #{createTime},
+                    #{updateTime}
+        </trim>
+    </insert>
+
+    <!-- 更新记录（动态排除 null 字段） -->
+    <update id="updateById" parameterType="com.secmon.secmonnotice.user.entity.WxVipPackage">
+        UPDATE wx_vip_package
+        <set>
+            <if test="packageName != null">
+                package_name =  #{packageName},
+            </if>
+            <if test="packageCode != null">
+                package_code =  #{packageCode},
+            </if>
+            <if test="level != null">
+                level =  #{level},
+            </if>
+            <if test="price != null">
+                price =  #{price},
+            </if>
+            <if test="durationDays != null">
+                duration_days =  #{durationDays},
+            </if>
+            <if test="description != null">
+                description =  #{description},
+            </if>
+            <if test="rights != null">
+                rights =  #{rights},
+            </if>
+            <if test="isAvailable != null">
+                is_available =  #{isAvailable},
+            </if>
+            <if test="sortOrder != null">
+                sort_order =  #{sortOrder},
+            </if>
+            <if test="createTime != null">
+                create_time =  #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time =  #{updateTime},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 查询单条记录 -->
+    <select id="selectById" resultType="com.secmon.secmonnotice.user.entity.WxVipPackage">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_vip_package
+        WHERE id =  #{id}
+    </select>
+
+    <!-- deleteById 方法（根据主键删除） -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM  wx_vip_package
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询列表（动态条件） -->
+    <select id="selectList" resultType="com.secmon.secmonnotice.user.entity.WxVipPackage">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_vip_package
+        <where>
+        <if test="param != null  ">
+            <if test="param.packageName != null">
+                AND package_name = #{packageName}
+            </if>
+            <if test="param.packageCode != null">
+                AND package_code = #{packageCode}
+            </if>
+            <if test="param.level != null">
+                AND level = #{level}
+            </if>
+            <if test="param.price != null">
+                AND price = #{price}
+            </if>
+            <if test="param.durationDays != null">
+                AND duration_days = #{durationDays}
+            </if>
+            <if test="param.description != null">
+                AND description = #{description}
+            </if>
+            <if test="param.rights != null">
+                AND rights = #{rights}
+            </if>
+            <if test="param.isAvailable != null">
+                AND is_available = #{isAvailable}
+            </if>
+            <if test="param.sortOrder != null">
+                AND sort_order = #{sortOrder}
+            </if>
+            <if test="param.createTime != null">
+                AND create_time = #{createTime}
+            </if>
+            <if test="param.updateTime != null">
+                AND update_time = #{updateTime}
+            </if>
+        </if>
+
+        </where>
+    </select>
+</mapper>

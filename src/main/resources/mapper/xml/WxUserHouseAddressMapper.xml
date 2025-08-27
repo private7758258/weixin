@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.secmon.secmonnotice.houseAddress.mapper.WxUserHouseAddressMapper">
+
+    <!-- 基础字段列表（确保 table.fields 是列表） -->
+    <sql id="Base_Column_List">
+            id, user_id, name, address, building, unit, room, property_name, property_tel, longitude, latitude, is_default, status, create_time, update_time
+    </sql>
+
+    <!-- 新增记录（静态写法，避免动态问题） -->
+    <insert id="insert" parameterType="com.secmon.secmonnotice.houseAddress.entity.WxUserHouseAddress">
+        INSERT INTO wx_user_house_address
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                     user_id,
+                    name,
+                     address,
+                     building,
+                     unit,
+                     room,
+                     property_name,
+                     property_tel,
+                     longitude,
+                     latitude,
+                     is_default,
+                     status,
+                     create_time,
+                     update_time
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+                    #{userId},
+                    #{name},
+                    #{address},
+                    #{building},
+                    #{unit},
+                    #{room},
+                    #{propertyName},
+                    #{propertyTel},
+                    #{longitude},
+                    #{latitude},
+                    #{isDefault},
+                    #{status},
+                    #{createTime},
+                    #{updateTime}
+        </trim>
+    </insert>
+
+    <!-- 更新记录（动态排除 null 字段） -->
+    <update id="updateById" parameterType="com.secmon.secmonnotice.houseAddress.entity.WxUserHouseAddress">
+        UPDATE wx_user_house_address
+        <set>
+            <if test="userId != null">
+                user_id =  #{userId},
+            </if>
+            <if test="name != null">
+                name =  #{name},
+            </if>
+            <if test="address != null">
+                address =  #{address},
+            </if>
+            <if test="building != null">
+                building =  #{building},
+            </if>
+            <if test="unit != null">
+                unit =  #{unit},
+            </if>
+            <if test="room != null">
+                room =  #{room},
+            </if>
+            <if test="propertyName != null">
+                property_name =  #{propertyName},
+            </if>
+            <if test="propertyTel != null">
+                property_tel =  #{propertyTel},
+            </if>
+            <if test="longitude != null">
+                longitude =  #{longitude},
+            </if>
+            <if test="latitude != null">
+                latitude =  #{latitude},
+            </if>
+            <if test="isDefault != null">
+                is_default =  #{isDefault},
+            </if>
+            <if test="status != null">
+                status =  #{status},
+            </if>
+            <if test="createTime != null">
+                create_time =  #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time =  #{updateTime},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 查询单条记录 -->
+    <select id="selectById" resultType="com.secmon.secmonnotice.houseAddress.entity.WxUserHouseAddress">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_user_house_address
+        WHERE id =  #{id}
+    </select>
+
+    <!-- deleteById 方法（根据主键删除） -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM  wx_user_house_address
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询列表（动态条件） -->
+    <select id="selectList" resultType="com.secmon.secmonnotice.houseAddress.entity.WxUserHouseAddress">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_user_house_address
+        where status = 1
+                <if test="houseAddress != null">
+                    <if test="houseAddress.userId != null">
+                        AND user_id = #{houseAddress.userId}
+                    </if>
+                    <if test="houseAddress.name != null">
+                        AND name = #{houseAddress.name}
+                    </if>
+                    <if test="houseAddress.address != null">
+                        AND address = #{houseAddress.address}
+                    </if>
+                    <if test="houseAddress.building != null">
+                        AND building = #{houseAddress.building}
+                    </if>
+                    <if test="houseAddress.unit != null">
+                        AND unit = #{houseAddress.unit}
+                    </if>
+                    <if test="houseAddress.room != null">
+                        AND room = #{houseAddress.room}
+                    </if>
+                    <if test="houseAddress.propertyName != null">
+                        AND property_name = #{houseAddress.propertyName}
+                    </if>
+                    <if test="houseAddress.propertyTel != null">
+                        AND property_tel = #{houseAddress.propertyTel}
+                    </if>
+                    <if test="houseAddress.longitude != null">
+                        AND longitude = #{houseAddress.longitude}
+                    </if>
+                    <if test="houseAddress.latitude != null">
+                        AND latitude = #{houseAddress.latitude}
+                    </if>
+                    <if test="houseAddress.isDefault != null">
+                        AND is_default = #{houseAddress.isDefault}
+                    </if>
+                    <if test="houseAddress.status != null">
+                        AND status = #{houseAddress.status}
+                    </if>
+                    <if test="houseAddress.createTime != null">
+                        AND create_time = #{houseAddress.createTime}
+                    </if>
+                    <if test="houseAddress.updateTime != null">
+                        AND update_time = #{houseAddress.updateTime}
+                    </if>
+                </if>
+    </select>
+    <select id="getCommunityByOne" resultType="com.secmon.secmonnotice.houseAddress.entity.WxUserHouseAddress">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_user_house_address
+        where user_id = #{UserId} order by is_default DESC,create_time DESC limit 1
+    </select>
+</mapper>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.secmon.secmonnotice.IpBlacklist.mapper.IpBlacklistMapper">
+
+    <!-- 结果集映射 -->
+    <resultMap id="IpBlacklistResultMap" type="com.secmon.secmonnotice.IpBlacklist.entity.IpBlacklist">
+        <id column="id" property="id"/>
+        <result column="ip_address" property="ipAddress"/>
+        <result column="status" property="status"/>
+        <result column="reason" property="reason"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="expires_at" property="expiresAt"/>
+        <result column="dropped_packets" property="droppedPackets"/>
+    </resultMap>
+
+    <!-- 根据IP地址查询黑名单记录 -->
+    <select id="findByIpAddress" resultMap="IpBlacklistResultMap">
+        SELECT * FROM ip_blacklist
+        WHERE ip_address = #{ipAddress}
+    </select>
+
+    <!-- 新增黑名单记录 -->
+    <insert id="insert">
+        INSERT INTO ip_blacklist (
+            ip_address,
+            status,
+            reason,
+            create_time,
+            update_time,
+            expires_at,
+            dropped_packets
+        ) VALUES (
+                     #{ipAddress},
+                     #{status},
+                     #{reason},
+                     #{createTime},
+                     #{updateTime},
+                     #{expiresAt},
+                     #{droppedPackets}
+                 )
+    </insert>
+
+    <!-- 更新黑名单记录 -->
+    <update id="update">
+        UPDATE ip_blacklist SET
+                                status = #{status},
+                                reason = #{reason},
+                                update_time = #{updateTime},
+                                expires_at = #{expiresAt},
+                                dropped_packets = #{droppedPackets}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 增加拦截数据包计数 -->
+    <update id="incrementDroppedPackets">
+        UPDATE ip_blacklist
+        SET dropped_packets = dropped_packets + 1,
+            update_time = CURRENT_TIMESTAMP
+        WHERE ip_address = #{ipAddress}
+    </update>
+
+    <!-- 清理过期的黑名单记录（将状态设为无效） -->
+    <update id="cleanExpiredBlacklist">
+        UPDATE ip_blacklist
+        SET status = 0,
+            update_time = CURRENT_TIMESTAMP
+        WHERE status = 1
+          AND expires_at IS NOT NULL
+          AND CURRENT_TIMESTAMP > expires_at
+    </update>
+
+</mapper>
+

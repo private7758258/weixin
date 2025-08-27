@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.secmon.secmonnotice.notice.mapper.WxPageNoticeMapper">
+
+    <!-- 基础字段列表（确保 table.fields 是列表） -->
+    <sql id="Base_Column_List">
+            id, sound_alarm, subscribe_long, subscribe_once, subscribe_add, auto_dial, user_id, create_time, update_time
+    </sql>
+
+    <!-- 新增记录（静态写法，避免动态问题） -->
+    <insert id="insert" parameterType="com.secmon.secmonnotice.notice.entity.WxPageNotice"
+            useGeneratedKeys="true"  keyProperty="id" keyColumn="id" >
+        INSERT INTO wx_page_notice
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                     sound_alarm,
+                    subscribe_long,
+                    subscribe_once,
+                     auto_dial,
+                    subscribe_add,
+                     user_id,
+                     create_time,
+                     update_time
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+                    #{soundAlarm},
+                    #{subscribeLong},
+                    #{subscribeOnce},
+                    #{autoDial},
+                    #{subscribeAdd},
+                    #{userId},
+                    #{createTime},
+                    #{updateTime}
+        </trim>
+    </insert>
+
+    <!-- 更新记录（动态排除 null 字段） -->
+    <update id="updateById" parameterType="com.secmon.secmonnotice.notice.entity.WxPageNotice">
+        UPDATE wx_page_notice
+        <set>
+            <if test="soundAlarm != null">
+                sound_alarm =  #{soundAlarm},
+            </if>
+            <if test="subscribeLong != null">
+                subscribe_long =  #{subscribeLong},
+            </if>
+            <if test="subscribeOnce != null">
+                subscribe_once =  #{subscribeOnce},
+            </if>
+            <if test="subscribeAdd != null">
+                subscribe_add =  #{subscribeAdd},
+            </if>
+            <if test="autoDial != null">
+                auto_dial =  #{autoDial},
+            </if>
+            <if test="userId != null">
+                user_id =  #{userId},
+            </if>
+            <if test="createTime != null">
+                create_time =  #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time =  #{updateTime},
+            </if>
+        </set>
+        WHERE
+        <if test="userId != null">
+            user_id = #{userId}
+        </if>
+        <if test="userId == null">
+            user_id =  ${@com.secmon.secmonnotice.utils.login.UserContextUtil@getCurrentUserId()}
+        </if>
+    </update>
+
+    <!-- 查询单条记录 -->
+    <select id="selectById" resultType="com.secmon.secmonnotice.notice.entity.WxPageNotice">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_page_notice
+        WHERE user_id =  ${@com.secmon.secmonnotice.utils.login.UserContextUtil@getCurrentUserId()}
+    </select>
+
+    <!-- deleteById 方法（根据主键删除） -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM  wx_page_notice
+        WHERE user_id = ${@com.secmon.secmonnotice.utils.login.UserContextUtil@getCurrentUserId()}
+    </delete>
+
+    <!-- 查询列表（动态条件） -->
+    <select id="selectList" resultType="com.secmon.secmonnotice.notice.entity.WxPageNotice">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_page_notice
+        where user_id =  ${@com.secmon.secmonnotice.utils.login.UserContextUtil@getCurrentUserId()}
+        <if test="param != null">
+            <if test="param.soundAlarm != null">
+                AND sound_alarm = #{soundAlarm}
+            </if>
+            <if test="param.subscribeLong != null">
+                AND subscribe_long = #{subscribeLong}
+            </if>
+            <if test="param.subscribeOnce != null">
+                AND subscribe_once = #{subscribeOnce}
+            </if>
+            <if test="param.autoDial != null">
+                AND auto_dial = #{autoDial}
+            </if>
+            <if test="param.userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="param.createTime != null">
+                AND create_time = #{createTime}
+            </if>
+            <if test="param.updateTime != null">
+                AND update_time = #{updateTime}
+            </if>
+        </if>
+
+    </select>
+    <select id="getByOne" resultType="com.secmon.secmonnotice.notice.entity.WxPageNotice">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_page_notice
+        where user_id =  ${@com.secmon.secmonnotice.utils.login.UserContextUtil@getCurrentUserId()}
+        <if test="param != null">
+            <if test="param.soundAlarm != null">
+                AND sound_alarm = #{soundAlarm}
+            </if>
+            <if test="param.subscribeOnce != null">
+                AND subscribe_once = #{subscribeOnce}
+            </if>
+            <if test="param.subscribeLong != null">
+                AND subscribe_long = #{subscribeLong}
+            </if>
+            <if test="param.autoDial != null">
+                AND auto_dial = #{autoDial}
+            </if>
+            <if test="param.userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="param.createTime != null">
+                AND create_time = #{createTime}
+            </if>
+            <if test="param.updateTime != null">
+                AND update_time = #{updateTime}
+            </if>
+        </if>
+
+    </select>
+    <select id="getWxPageNotice" resultType="com.secmon.secmonnotice.notice.entity.WxPageNotice">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_page_notice
+        <where>
+            <if test="notice != null">
+                <if test="notice.soundAlarm != null">
+                    AND sound_alarm = #{notice.soundAlarm}
+                </if>
+                <if test="notice.subscribeOnce != null">
+                    AND subscribe_once = #{notice.subscribeOnce}
+                </if>
+                <if test="notice.subscribeLong != null">
+                    AND subscribe_long = #{notice.subscribeLong}
+                </if>
+                <if test="notice.autoDial != null">
+                    AND auto_dial = #{notice.autoDial}
+                </if>
+                <if test="notice.userId != null">
+                    AND user_id = #{notice.userId}
+                </if>
+                <if test="notice.createTime != null">
+                    AND create_time = #{notice.createTime}
+                </if>
+                <if test="notice.updateTime != null">
+                    AND update_time = #{notice.updateTime}
+                </if>
+            </if>
+        </where>
+
+    </select>
+</mapper>

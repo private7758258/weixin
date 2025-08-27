@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.secmon.secmonnotice.contact.mapper.WxEmergencyContactMapper">
+
+    <!-- 基础字段列表（确保 table.fields 是列表） -->
+    <sql id="Base_Column_List">
+            id,user_id, contact_name, contact_phone, notify_order, contact_relation, contact_email, contact_remark, is_default, status, create_time, update_time
+    </sql>
+
+    <!-- 新增记录（静态写法，避免动态问题） -->
+    <insert id="insert" parameterType="com.secmon.secmonnotice.contact.entity.WxEmergencyContact">
+        INSERT INTO wx_emergency_contact
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+                     user_id,
+                     contact_name,
+                     contact_phone,
+                     contact_relation,
+                     notify_order,
+                     contact_email,
+                     contact_remark,
+                     is_default,
+                     status,
+                     create_time,
+                     update_time
+        </trim>
+        <trim prefix="VALUES (" suffix=")" suffixOverrides=",">
+                    #{userId},
+                    #{contactName},
+                    #{contactPhone},
+                    #{contactRelation},
+                    #{notifyOrder},
+                    #{contactEmail},
+                    #{contactRemark},
+                    #{isDefault},
+                    #{status},
+                    #{createTime},
+                    #{updateTime}
+        </trim>
+    </insert>
+
+    <!-- 更新记录（动态排除 null 字段） -->
+    <update id="updateById" parameterType="com.secmon.secmonnotice.contact.entity.WxEmergencyContact">
+        UPDATE wx_emergency_contact
+        <set>
+            <if test="userId != null">
+                user_id =  #{userId},
+            </if>
+            <if test="contactName != null">
+                contact_name =  #{contactName},
+            </if>
+            <if test="contactPhone != null">
+                contact_phone =  #{contactPhone},
+            </if>
+            <if test="contactRelation != null">
+                contact_relation =  #{contactRelation},
+            </if>
+            <if test="notifyOrder != null">
+                notify_order =  #{notifyOrder},
+            </if>
+            <if test="contactEmail != null">
+                contact_email =  #{contactEmail},
+            </if>
+            <if test="contactRemark != null">
+                contact_remark =  #{contactRemark},
+            </if>
+            <if test="isDefault != null">
+                is_default =  #{isDefault},
+            </if>
+            <if test="status != null">
+                status =  #{status},
+            </if>
+            <if test="createTime != null">
+                create_time =  #{createTime},
+            </if>
+            <if test="updateTime != null">
+                update_time =  #{updateTime},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+    <update id="updateList" parameterType="java.util.List">
+        <!-- 开启 MySQL 多语句执行（部分场景需配置 allowMultiQueries=true，详见说明） -->
+        <foreach collection="contacts" item="item" index="index" separator=";">
+            UPDATE wx_emergency_contact
+            <set>
+                <if test="item.userId != null and item.userId != ''">
+                    user_id = #{item.userId},
+                </if>
+                <if test="item.contactName != null and item.contactName != ''">
+                    contact_name = #{item.contactName},
+                </if>
+                <if test="item.contactPhone != null and item.contactPhone != ''">
+                    contact_phone = #{item.contactPhone},
+                </if>
+                <if test="item.contactRelation != null and item.contactRelation != ''">
+                    contact_relation = #{item.contactRelation},
+                </if>
+                <if test="item.notifyOrder != null">
+                    notify_order = #{item.notifyOrder},
+                </if>
+                update_time = NOW()
+            </set>
+            WHERE id = #{item.id}
+        </foreach>
+    </update>
+
+    <!-- 查询单条记录 -->
+    <select id="selectById" resultType="com.secmon.secmonnotice.contact.entity.WxEmergencyContact">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_emergency_contact
+        WHERE id =  #{id}
+    </select>
+
+    <!-- deleteById 方法（根据主键删除） -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM  wx_emergency_contact
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 查询列表（动态条件） -->
+    <select id="selectList" resultType="com.secmon.secmonnotice.contact.entity.WxEmergencyContact">
+        SELECT <include refid="Base_Column_List" />
+        FROM wx_emergency_contact
+        where  status = 1
+            <if test="param != null">
+                <if test="param.userId != null">
+                    AND user_id = #{userId}
+                </if>
+                <if test="param.contactName != null">
+                    AND contact_name = #{contactName}
+                </if>
+                <if test="param.contactPhone != null">
+                    AND contact_phone = #{contactPhone}
+                </if>
+                <if test="param.contactRelation != null">
+                    AND contact_relation = #{contactRelation}
+                </if>
+                <if test="param.contactEmail != null">
+                    AND contact_email = #{contactEmail}
+                </if>
+                <if test="param.contactRemark != null">
+                    AND contact_remark = #{contactRemark}
+                </if>
+                <if test="param.isDefault != null">
+                    AND is_default = #{isDefault}
+                </if>
+                <if test="param.status != null">
+                    AND status = #{status}
+                </if>
+                <if test="param.createTime != null">
+                    AND create_time = #{createTime}
+                </if>
+                <if test="param.updateTime != null">
+                    AND update_time = #{updateTime}
+                </if>
+            </if>
+        order by notify_order desc
+    </select>
+</mapper>
