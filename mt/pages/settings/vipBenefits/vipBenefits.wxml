@@ -1,0 +1,202 @@
+<view class="container">
+  <!-- 顶部导航栏（模拟原生导航，保持风格统一） -->
+  <view class="page-nav">
+    <view class="nav-back" bindtap="navigateBack">
+      <icon type="left" size="24" color="#333" />
+    </view>
+    <view class="nav-title">会员权益</view>
+    <view class="nav-empty"></view> <!-- 占位，使标题居中 -->
+  </view>
+
+  <!-- 会员状态提示（顶部Banner） -->
+  <view class="vip-status-banner">
+    <view class="banner-content">
+      <view class="status-icon">
+        <icon 
+          type="diamond" 
+          size="36" 
+          color="{{vipLevel == 2 ? '#b9f2ff' : '#ffd700'}}" 
+        />
+      </view>
+      <view class="status-text">
+        <view class="user-vip-type">
+          {{isVip == 1 ? (vipLevel == 2 ? '钻石会员' : '黄金会员') : '非会员用户'}}
+        </view>
+        <view class="status-desc">
+          {{isVip == 1 ? '尊享以下全部权益' : '开通会员即可享受更多特权'}}
+        </view>
+      </view>
+      <!-- 非会员显示"立即开通"按钮 -->
+      <button 
+        wx:if="{{isVip == 0}}" 
+        class="open-vip-btn"
+        bindtap="navigateToVipRecharge"
+        color="#07c160"
+      >
+        立即开通
+      </button>
+    </view>
+  </view>
+
+  <!-- 权益分类：黄金会员权益 -->
+  <view class="benefits-section">
+    <view class="section-header">
+      <view class="header-icon gold-icon">
+        <icon type="diamond" size="24" color="#ffd700" />
+      </view>
+      <view class="header-title">黄金会员权益</view>
+    </view>
+
+    <view class="benefit-list">
+      <!-- 权益项1：设备绑定数量 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="devices" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">设备绑定上限</view>
+          <view class="benefit-desc">可绑定5台设备（非会员仅3台）</view>
+        </view>
+        <view class="benefit-tag {{isVip >= 1 ? 'active' : 'locked'}}">
+          {{isVip >= 1 ? '已生效' : '未开通'}}
+        </view>
+      </view>
+
+      <!-- 权益项2：紧急联系人数量 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="friends" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">紧急联系人上限</view>
+          <view class="benefit-desc">可添加3位紧急联系人（非会员仅2位）</view>
+        </view>
+        <view class="benefit-tag {{isVip >= 1 ? 'active' : 'locked'}}">
+          {{isVip >= 1 ? '已生效' : '未开通'}}
+        </view>
+      </view>
+
+      <!-- 权益项3：告警推送次数 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="notification" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">告警推送次数</view>
+          <view class="benefit-desc">每月30次订阅消息推送（非会员10次）</view>
+        </view>
+        <view class="benefit-tag {{isVip >= 1 ? 'active' : 'locked'}}">
+          {{isVip >= 1 ? '已生效' : '未开通'}}
+        </view>
+      </view>
+
+      <!-- 权益项4：基础客服支持 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="service" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">客服支持</view>
+          <view class="benefit-desc">工作日9:00-18:00基础客服响应</view>
+        </view>
+        <view class="benefit-tag {{isVip >= 1 ? 'active' : 'locked'}}">
+          {{isVip >= 1 ? '已生效' : '未开通'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 权益分类：钻石会员专属权益（区别于黄金会员） -->
+  <view class="benefits-section">
+    <view class="section-header">
+      <view class="header-icon diamond-icon">
+        <icon type="diamond" size="24" color="#b9f2ff" />
+      </view>
+      <view class="header-title">钻石会员专属权益</view>
+    </view>
+
+    <view class="benefit-list">
+      <!-- 权益项1：无限设备绑定 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="devices" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">无限设备绑定</view>
+          <view class="benefit-desc">无上限绑定设备（黄金会员5台）</view>
+        </view>
+        <view class="benefit-tag {{isVip == 2 ? 'active' : 'locked'}}">
+          {{isVip == 2 ? '已生效' : '升级开通'}}
+        </view>
+      </view>
+
+      <!-- 权益项2：更多紧急联系人 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="friends" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">紧急联系人上限</view>
+          <view class="benefit-desc">可添加10位紧急联系人（黄金会员3位）</view>
+        </view>
+        <view class="benefit-tag {{isVip == 2 ? 'active' : 'locked'}}">
+          {{isVip == 2 ? '已生效' : '升级开通'}}
+        </view>
+      </view>
+
+      <!-- 权益项3：无限告警推送 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="notification" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">无限告警推送</view>
+          <view class="benefit-desc">无次数限制订阅消息推送（黄金会员30次）</view>
+        </view>
+        <view class="benefit-tag {{isVip == 2 ? 'active' : 'locked'}}">
+          {{isVip == 2 ? '已生效' : '升级开通'}}
+        </view>
+      </view>
+
+      <!-- 权益项4：优先客服响应 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="service" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">优先客服响应</view>
+          <view class="benefit-desc">5分钟内快速响应，专属客服对接</view>
+        </view>
+        <view class="benefit-tag {{isVip == 2 ? 'active' : 'locked'}}">
+          {{isVip == 2 ? '已生效' : '升级开通'}}
+        </view>
+      </view>
+
+      <!-- 权益项5：自动拨号无限制 -->
+      <view class="benefit-item">
+        <view class="benefit-icon">
+          <icon type="phone" size="28" color="#07c160" />
+        </view>
+        <view class="benefit-content">
+          <view class="benefit-name">自动拨号特权</view>
+          <view class="benefit-desc">告警自动拨号无次数限制（黄金会员10次/月）</view>
+        </view>
+        <view class="benefit-tag {{isVip == 2 ? 'active' : 'locked'}}">
+          {{isVip == 2 ? '已生效' : '升级开通'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部升级提示（非钻石会员显示） -->
+  <view class="upgrade-tip" wx:if="{{isVip == 1 && vipLevel == 1}}">
+    <view class="tip-text">升级钻石会员，解锁全部专属权益</view>
+    <button 
+      class="upgrade-btn"
+      bindtap="navigateToVipRecharge"
+      color="#ff9f43"
+    >
+      立即升级
+    </button>
+  </view>
+</view>

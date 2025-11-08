@@ -1,0 +1,96 @@
+<view class="container">
+  <!-- 搜索区域 -->
+  <view class="search-box">
+    <view class="search-input">
+      <icon type="search" size="16" color="#999"></icon>
+      <input 
+        placeholder="输入小区或物业名称搜索" 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        bindconfirm="searchProperty"
+      ></input>
+      <button 
+        wx:if="{{searchKeyword}}" 
+        class="clear-btn" 
+        bindtap="clearSearch"
+      >
+        <icon type="clear" size="16" color="#999"></icon>
+      </button>
+    </view>
+    <button 
+      class="search-btn" 
+      bindtap="searchProperty"
+    >
+      搜索
+    </button>
+  </view>
+
+  <!-- 定位提示 -->
+  <view class="location-tip" bindtap="getLocation">
+    <icon type="location" size="16" color="#1677ff"></icon>
+    <text>使用当前位置查找附近物业</text>
+  </view>
+
+  <!-- 热门小区 -->
+  <view class="hot-properties" wx:if="{{!searchResult.length}}">
+    <view class="section-title">热门小区物业</view>
+    <view class="property-list">
+      <view 
+        class="property-item" 
+        wx:for="{{hotProperties}}" 
+        wx:key="id"
+        bindtap="selectProperty"
+        data-item="{{item}}"
+      >
+        <view class="property-info">
+          <view class="property-name">{{item.name}}</view>
+          <view class="property-address">{{item.address}}</view>
+          <view class="property-phone">
+            <icon type="phone" size="14" color="#666"></icon>
+            <text>{{item.phone}}</text>
+          </view>
+        </view>
+        <icon type="arrowright" size="16" color="#999"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-result" wx:if="{{searchResult.length}}">
+    <view class="section-title">搜索结果 ({{searchResult.length}})</view>
+    <view class="property-list">
+      <view 
+        class="property-item" 
+        wx:for="{{searchResult}}" 
+        wx:key="id"
+        bindtap="selectProperty"
+        data-item="{{item}}"
+      >
+        <view class="property-info">
+          <view class="property-name">{{item.name}}</view>
+          <view class="property-address">{{item.address}}</view>
+          <view class="property-phone">
+            <icon type="phone" size="14" color="#666"></icon>
+            <text>{{item.phone}}</text>
+          </view>
+        </view>
+        <icon type="arrowright" size="16" color="#999"></icon>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无结果提示 -->
+  <view class="no-result" wx:if="{{searchKeyword && !searchResult.length}}">
+    <icon type="info" size="24" color="#999"></icon>
+    <text>未找到相关物业，请尝试其他关键词</text>
+  </view>
+
+  <!-- 手动添加按钮 -->
+  <button 
+    class="add-manually-btn" 
+    bindtap="navigateToEdit"
+    type="default"
+  >
+    手动添加物业信息
+  </button>
+</view>

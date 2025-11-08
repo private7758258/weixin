@@ -1,0 +1,71 @@
+<view class="container">
+  <!-- 标题栏：居左，明确页面主题 -->
+
+  <!-- 加载状态：顶部居中显示 -->
+  <view class="loading-view" wx:if="{{isLoading}}">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载联系人...</view>
+  </view>
+
+  <!-- 空状态：顶部居中，引导明确 -->
+  <view class="empty-view" wx:if="{{!isLoading && contacts.length === 0}}">
+    <image 
+      src="https://picsum.photos/seed/emptyContact/100/100" 
+      mode="widthFix" 
+      class="empty-img"
+    />
+    <view class="empty-text">暂无紧急联系人</view>
+  </view>
+
+  <!-- 联系人列表：从顶部开始，每个item带明确操作按钮 -->
+  <view class="contacts-list" wx:if="{{!isLoading && contacts.length > 0}}">
+    <!-- 单个联系人项：上下排列，操作按钮文字化 -->
+    <view class="contact-item" wx:for="{{contacts}}" wx:key="id">
+      <!-- 联系人基础信息 -->
+      <view class="contact-info">
+        <!-- 头像+姓名+默认标记 -->
+        <view class="info-top">
+          <view class="avatar">
+            <text>{{item.name.charAt(0)}}</text>
+          </view>
+          <view class="name-wrap">
+            <view class="contact-name">{{item.name}}</view>
+            <view class="default-tag" wx:if="{{item.is_default === 1}}">默认联系人</view>
+          </view>
+        </view>
+        <!-- 手机号+关系 -->
+        <view class="info-bottom">
+          <view class="contact-phone">📞 {{item.phone}}</view>
+          <view class="contact-relation">关系：{{item.relation || '未设置'}}</view>
+        </view>
+      </view>
+
+      <!-- 操作按钮组：文字+图标，明确可点击 -->
+      <view class="contact-ops">
+        <button 
+          class="op-btn edit-btn"  
+          bindtap="editContact" 
+          data-id="{{item.id}}"
+        >
+          <icon type="edit" size="20" color="#fff" />
+          <text>编辑当前</text>
+        </button>
+        <button 
+          class="op-btn delete-btn" 
+          bindtap="deleteContact" 
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+        >
+          <icon type="delete" size="20" color="#fff" />
+          <text>删除</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部添加按钮：固定悬浮 -->
+  <button class="add-btn" bindtap="addContact">
+    <icon type="add" size="24" color="#fff" />
+    <text>添加紧急联系人</text>
+  </button>
+</view>

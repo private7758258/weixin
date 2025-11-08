@@ -1,0 +1,175 @@
+/* 页面容器：顶部无多余间距，确保列表从顶部开始 */
+.container {
+  padding: 24rpx 24rpx 120rpx; /* 底部留空间放添加按钮，顶部仅24rpx内边距 */
+  background-color: #fafafa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 标题：居左，顶部紧邻容器，无多余margin */
+.page-title {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 28rpx; /* 标题与下方内容间距适中 */
+}
+
+/* 加载状态：顶部居中，不占过多空间 */
+.loading-view {
+  text-align: center;
+  padding: 60rpx 0; /* 顶部加载提示，避免过靠上 */
+}
+.loading-spinner {
+  width: 36rpx;
+  height: 36rpx;
+  border: 3rpx solid #eee;
+  border-top-color: #07c160;
+  border-radius: 50%;
+  margin: 0 auto 12rpx;
+  animation: spin 1s linear infinite;
+}
+.loading-text {
+  font-size: 22rpx;
+  color: #999;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* 空状态：顶部居中，与加载状态排版对齐 */
+.empty-view {
+  text-align: center;
+  padding: 60rpx 0;
+}
+.empty-img {
+  width: 100rpx;
+  height: 100rpx;
+  margin: 0 auto 20rpx;
+  opacity: 0.6;
+}
+.empty-text {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 28rpx;
+}
+.empty-btn {
+  width: 220rpx;
+  height: 68rpx;
+  line-height: 68rpx;
+  background-color: #07c160;
+  color: #fff;
+  font-size: 22rpx;
+  border-radius: 34rpx;
+  padding: 0;
+}
+
+/* 联系人列表：顶部起始，无多余间距 */
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx; /* 每个item间距，避免拥挤 */
+}
+
+/* 单个联系人项：横向布局，信息左，操作右 */
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  box-shadow: 0 2rpx 6rpx rgba(0,0,0,0.03);
+}
+
+/* 联系人信息区：左对齐，层级清晰 */
+.contact-info {
+  flex: 1; /* 占满左侧空间，操作按钮靠右 */
+  min-width: 0;
+}
+/* 顶部：头像+姓名+默认标记 */
+.info-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+.avatar {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background-color: #f0fcf5;
+  color: #07c160;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+.name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.contact-name {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+}
+.default-tag {
+  font-size: 18rpx;
+  color: #07c160;
+  background-color: #f0fcf5;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+}
+/* 底部：手机号+关系 */
+.info-bottom {
+  font-size: 22rpx;
+  color: #666;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+/* 操作按钮组：横向排列，文字+图标明确 */
+.contact-ops {
+  display: flex;
+  gap: 12rpx; /* 按钮间距 */
+}
+.op-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx; /* 图标与文字间距 */
+  height: 56rpx;
+  border-radius: 8rpx;
+  padding: 0 16rpx;
+  font-size: 20rpx;
+  color: #fff;
+}
+/* 编辑按钮：绿色系 */
+.edit-btn {
+  background-color: #07c160;
+}
+/* 删除按钮：红色系 */
+.delete-btn {
+  background-color: #ff4d4f;
+}
+
+/* 底部添加按钮：固定悬浮，突出可点击 */
+.add-btn {
+  position: fixed;
+  bottom: 30rpx;
+  left: 24rpx;
+  right: 24rpx;
+  height: 80rpx;
+  background-color: #07c160;
+  color: #fff;
+  font-size: 24rpx;
+  border-radius: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  padding: 0;
+  box-shadow: 0 4rpx 12rpx rgba(7,193,96,0.2);
+}

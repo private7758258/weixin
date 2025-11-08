@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 状态显示区域 -->
+  <view class="card">
+    <view class="status-container" style="text-align: center; padding: 20px 0;">
+      <view class="status-icon" style="font-size: 60px; margin-bottom: 15px;">
+        <text wx:if="{{isNormal}}" style="color: #4CAF50;">✅</text>
+        <text wx:else style="color: #f44336;">⚠️</text>
+      </view>
+      <view class="status-text" style="font-size: 22px; font-weight: bold; margin-bottom: 10px;">
+        <text wx:if="{{isNormal}}">状态正常</text>
+        <text wx:else>检测到摔倒!</text>
+      </view>
+      <view class="status-desc" style="color: #666; font-size: 14px;">
+        <text wx:if="{{isNormal}}">当前未检测到异常情况</text>
+        <text wx:else>已向紧急联系人发送告警</text>
+      </view>
+      <view class="status-time" style="margin-top: 15px; color: #999; font-size: 12px;">
+        最后更新: {{lastUpdateTime}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速操作按钮 -->
+  <view class="operation-buttons">
+    <view class="btn-danger" bindtap="simulateFall" wx:if="{{isNormal}}">
+      模拟摔倒测试
+    </view>
+    
+    <view class="btn-primary" bindtap="cancelAlert" wx:if="{{!isNormal}}">
+      取消告警 (测试用)
+    </view>
+    <button bindtap="requestSubscribeMessage">开启告警消息通知</button>
+    <view class="btn-warning" bindtap="manualHelp">
+      手动求助
+    </view>
+  </view>
+
+  <!-- 紧急联系人和物业快速入口 -->
+  <view class="quick-links">
+    <view class="card">
+      <view class="list-item" bindtap="goToContacts">
+        <text>紧急联系人</text>
+        <text style="color: #999;">{{contactCount}}人 >></text>
+      </view>
+      <view class="list-item" bindtap="goToProperty">
+        <text>联系物业</text>
+        <text style="color: #999;">{{propertyInfo.name}} >></text>
+      </view>
+    </view>
+  </view>
+</view>

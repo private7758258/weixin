@@ -1,0 +1,79 @@
+<view class="container">
+  <!-- 表单卡片：统一样式 -->
+  <view class="form-card">
+    <!-- 1. 联系人姓名（对应表 contact_name 字段） -->
+    <view class="form-item">
+      <view class="item-label">姓名 <text class="required">*</text></view>
+      <input 
+        type="text" 
+        placeholder="请输入联系人真实姓名" 
+        value="{{contact.name}}"
+        bindinput="onNameChange"
+        maxlength="32" 
+        class="item-input"
+      />
+    </view>
+
+    <!-- 2. 联系人手机号（对应表 contact_phone 字段，脱敏在后端处理） -->
+    <view class="form-item">
+      <view class="item-label">手机号码 <text class="required">*</text></view>
+      <input 
+        type="number" 
+        placeholder="请输入11位手机号码" 
+        value="{{contact.phone}}"
+        bindinput="onPhoneChange"
+        maxlength="11"
+        class="item-input"
+      />
+    </view>
+
+    <!-- 3. 与用户关系（对应表 contact_relation 字段） -->
+    <view class="form-item">
+      <view class="item-label">与老人关系 <text class="required">*</text></view>
+      <!-- 优化：用 picker 限制输入，避免格式不统一 -->
+      <picker 
+        value="{{relationIndex}}" 
+        range="{{relationOptions}}"
+        bindchange="onRelationChange"
+        class="item-picker"
+      >
+        <view class="picker-display">
+          {{contact.relation || '请选择关系'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 4. 联系人备注（新增：对应表 contact_remark 字段，非必填） -->
+    <view class="form-item">
+      <view class="item-label">备注信息</view>
+      <input 
+        type="text" 
+        placeholder="例如：紧急情况优先联系、住在同一小区" 
+        value="{{contact.remark}}"
+        bindinput="onRemarkChange"
+        maxlength="128"
+        class="item-input"
+      />
+    </view>
+
+    <!-- 5. 是否默认联系人（关键：对应表 is_default 字段，替换原 isPrimary） -->
+    <view class="form-item">
+      <view class="item-label">是否默认联系人 <text class="required">*</text></view>
+      <picker 
+        value="{{defaultIndex}}" 
+        range="{{defaultOptions}}"
+        bindchange="onDefaultChange"
+        class="item-picker"
+      >
+        <view class="picker-display">
+          {{contact.isDefault === 1 ? '是' : '否'}}
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 保存按钮：底部固定 -->
+  <view class="save-btn" bindtap="saveContact">
+    {{isEdit ? '更新联系人' : '保存联系人'}}
+  </view>
+</view>

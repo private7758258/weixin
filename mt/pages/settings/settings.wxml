@@ -1,0 +1,317 @@
+<view class="container">
+  <!-- 顶部用户信息栏：未登录显示手机号登录按钮，已登录显示用户信息+会员状态 -->
+  <view class="user-info-bar">
+    <view class="user-avatar">
+      <image 
+        src="{{userAvatar || 'https://picsum.photos/seed/user/100/100'}}" 
+        mode="cover"
+        binderror="handleImageError"
+        data-err-img-set="false"
+      ></image>
+    </view>
+    
+    <!-- 未登录状态：保持不变 -->
+    <view class="user-info" wx:if="{{!userPhone}}">
+      <button 
+        class="wechat-phone-login-btn"
+        open-type="getPhoneNumber"
+        bindgetphonenumber="handlePhoneLogin" 
+        color="#07c160"
+      >
+        微信手机号一键登录
+      </button>
+    </view>
+    
+    <!-- 已登录状态：显示手机号、角色、会员状态（优化文案与独立页一致） -->
+    <view class="user-info" wx:else>
+      <view class="user-name">{{maskPhone(userPhone)}}</view>
+      <view class="user-role">{{userRole || '普通用户'}}</view>
+      
+      <!-- 会员状态展示（与权益页、记录页文案统一） -->
+      <view class="vip-info">
+        <view wx:if="{{isVip == 1}}">
+          <view class="vip-tag">
+            <icon type="diamond" size="16" color="{{vipLevel == 2 ? '#b9f2ff' : '#ffd700'}}"/>
+            <text>{{vipLevel == 1 ? '黄金会员' : '钻石会员'}}</text>
+          </view>
+          <view class="vip-expire">
+            有效期至: {{formatTime(vipExpireTime)}}
+            <text wx:if="{{isExpireSoon}}" class="expire-tip">（即将到期）</text>
+          </view>
+        </view>
+        <view wx:else class="non-vip">
+          <text>非会员用户</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 会员中心区域（跳转至独立页面，移除内置充值页） -->
+  <view class="settings-section">
+    <view class="section-title">会员中心</view>
+    <!-- 会员充值：跳转到独立充值页 -->
+    <view class="setting-item" bindtap="navigateToVipRecharge">
+      <view class="setting-icon">
+        <icon type="diamond" size="24" color="#ffd700"/>
+      </view>
+      <view class="setting-content" bindtap="navigateToVipAccount">
+        <view class="setting-name">会员充值</view>
+        <view class="setting-desc">
+          {{isVip == 1 ? '续费或升级会员，解锁更多特权' : '开通会员享设备/联系人上限提升'}}
+        </view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+    <!-- 会员权益：跳转到独立权益页 -->
+    <view class="setting-item" bindtap="navigateToVipBenefits">
+      <view class="setting-icon">
+        <icon type="gift" size="24" color="#ff9f43"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">会员权益</view>
+        <view class="setting-desc">查看黄金/钻石会员专属功能与服务</view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+    <!-- 会员记录：仅会员可见，跳转到独立记录页 -->
+    <view class="setting-item" bindtap="navigateToVipRecord" wx:if="{{isVip == 1}}">
+      <view class="setting-icon">
+        <icon type="list" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">会员记录</view>
+        <view class="setting-desc">查看您的会员开通、续费历史与订单</view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 小区信息管理区域（原代码不变，优化会员提示） -->
+  <view class="settings-section">
+    <view class="section-title">小区信息管理</view>
+    <view class="setting-item" bindtap="navigateToCommunityInfo">
+      <view class="setting-icon">
+        <icon type="location" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">我的小区信息</view>
+        <view class="setting-desc">
+          {{communityInfo.name ? communityInfo.name + (communityInfo.building ? ' ' + communityInfo.building + '栋' : '') : '未设置小区信息'}}
+        </view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+    <view class="setting-item">
+      <view class="setting-icon">
+        <icon type="service" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">小区物业信息</view>
+        <view class="setting-desc">
+          <view class="setting-subtitle">功能开发中，即将上线</view>
+        </view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+    <view class="setting-item" bindtap="navigateToDeviceBinding">
+      <view class="setting-icon">
+        <icon type="devices" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">我的设备信息</view>
+        <view class="setting-desc">
+          {{deviceInfo.count > 0 ? '已绑定 ' + deviceInfo.count + ' 台设备（' + deviceInfo.onlineCount + '台在线）' : '未绑定任何设备'}}
+          <!-- 会员提示：与权益页设备上限一致 -->
+          <text wx:if="{{isVip == 0 && deviceInfo.count >= 3}}" class="vip-tip">开通黄金会员可绑定至5台</text>
+        </view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 紧急联系人区域（原代码不变，优化会员提示） -->
+  <view class="settings-section">
+    <view class="section-title">紧急联系管理</view>
+    <view class="setting-item" bindtap="navigateToContacts">
+      <view class="setting-icon">
+        <icon type="friends" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">紧急联系人</view>
+        <view class="setting-desc">
+          {{contactCount > 0 ? '已添加 ' + contactCount + ' 位联系人' : '请添加紧急联系人'}}
+          <text wx:if="{{contactCount > 0}}" class="primary-text"> | 点击可编辑</text>
+          <!-- 会员提示：与权益页联系人上限一致 -->
+          <text wx:if="{{isVip == 0 && contactCount >= 2}}" class="vip-tip">开通黄金会员可添加至3位</text>
+        </view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+    <view class="setting-item" bindtap="navigateToContactSettings">
+      <view class="setting-icon">
+        <icon type="notification" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">联系通知设置</view>
+        <view class="setting-desc">设置告警时的通知方式和联系人通知顺序</view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 告警设置区域（原代码不变，优化会员提示） -->
+  <view class="settings-section">
+    <view class="section-title">告警功能设置</view>
+    <view class="setting-item setting-switch">
+      <view class="setting-icon">
+        <icon type="shake" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">申请订阅一次权限</view>
+        <view class="setting-desc">收到告警时订阅号推送(累计推送{{noticeSetting.subscribeAdd}}次)
+          <!-- 会员提示：与权益页推送次数一致 -->
+          <text wx:if="{{isVip == 1}}" class="vip-tip">会员无次数限制</text>
+        </view>
+      </view>
+      <view class="setting-switch">
+        <view wx:if="{{noticeSetting.subscribeOnce}}" class="subscribed-tag">
+          <icon type="success" size="18" color="#07c160"/>
+          <text class="subscribed-text "  >已订阅</text>
+        </view>
+        <button 
+          wx:else 
+          bindtap="requestSubscribeMessage" 
+          type="primary" 
+          size="mini"
+          style="background-color: #07c160;"
+        >
+          订阅
+        </button>
+      </view>
+    </view>
+    <view class="setting-item setting-switch">
+      <view class="setting-icon">
+        <icon type="shake" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">订阅号长期提醒</view>
+        <view class="setting-desc">收到告警时订阅号推送</view>
+      </view>
+      <view class="setting-switch">
+        <switch 
+          checked="{{noticeSetting.subscribeLong }}" 
+          bindchange="onLongChange"
+          color="#07c160"
+        ></switch>
+      </view>
+    </view>
+    <view class="setting-item setting-switch">
+      <view class="setting-icon">
+        <icon type="sound" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">短信告警</view>
+        <view class="setting-desc">收到告警时发送短信</view>
+      </view>
+      <view class="setting-switch">
+        <switch 
+          checked="{{noticeSetting.soundAlarm}}" 
+          bindchange="onSoundAlarmChange"
+          color="#07c160"
+        ></switch>
+      </view>
+    </view>
+    
+    
+    <view class="setting-item setting-switch">
+      <view class="setting-icon">
+        <icon type="phone" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">自动拨号</view>
+        <view class="setting-desc">告警时自动拨打紧急联系人
+          <!-- 会员提示：与权益页拨号权限一致 -->
+          <text wx:if="{{isVip == 0}}" class="vip-tip">黄金会员每月10次，钻石会员无限制</text>
+        </view>
+      </view>
+      <view class="setting-switch">
+        <switch 
+          checked="{{noticeSetting.autoDial}}" 
+          bindchange="onAutoDialChange"
+          color="#07c160"
+        ></switch>
+      </view>
+    </view>
+  </view>
+
+  <!-- 系统功能区域（原代码不变） -->
+  <view class="settings-section">
+    <view class="section-title">系统功能</view>
+    <view class="setting-item" bindtap="clearHistory">
+      <view class="setting-icon">
+        <icon type="clear" size="24" color="#ff4d4f"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">清空历史记录</view>
+        <view class="setting-desc">删除所有告警历史数据</view>
+      </view>
+    </view>
+    <view class="setting-item" bindtap="navigateToSuggestionBox">
+      <view class="setting-icon">
+        <icon type="info" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">意见箱</view>
+        <view class="setting-desc">提交使用反馈和建议</view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+    <view class="setting-item" bindtap="navigateToHelp">
+      <view class="setting-icon">
+        <icon type="help" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">使用帮助</view>
+        <view class="setting-desc">查看使用说明和常见问题</view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+    <view class="setting-item" bindtap="navigateToAbout">
+      <view class="setting-icon">
+        <icon type="about" size="24" color="#07c160"/>
+      </view>
+      <view class="setting-content">
+        <view class="setting-name">关于我们</view>
+        <view class="setting-desc">版本信息 v1.0.0</view>
+      </view>
+      <view class="setting-arrow">
+        <icon type="right" size="24" color="#ccc"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮：仅登录状态显示 -->
+  <view class="logout-btn" bindtap="confirmLogout" wx:if="{{userPhone}}">
+    <view class="btn-text">退出登录</view>
+  </view>
+</view>

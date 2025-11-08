@@ -1,0 +1,48 @@
+<view class="container">
+  <view class="page-title">物业联系</view>
+  
+  <view class="card">
+    <view style="text-align: center; margin-bottom: 20px;">
+      <view style="width: 100px; height: 100px; background-color: #eee; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 40px;">
+        🏢
+      </view>
+      <view style="font-size: 20px; font-weight: bold; margin-top: 15px;">{{propertyInfo.name}}</view>
+    </view>
+    
+    <view class="list-item">
+      <view style="display: flex; align-items: center;">
+        <text style="margin-right: 10px;">📞</text>
+        <text>联系电话</text>
+      </view>
+      <view style="display: flex; align-items: center;">
+        <text>{{propertyInfo.phone}}</text>
+        <text bindtap="callProperty" style="margin-left: 10px; color: #4CAF50;">拨打</text>
+      </view>
+    </view>
+    
+    <view class="list-item">
+      <view style="display: flex; align-items: center;">
+        <text style="margin-right: 10px;">📍</text>
+        <text>地址</text>
+      </view>
+      <view>
+        <text>{{propertyInfo.address}}</text>
+        <text bindtap="openLocation" style="margin-left: 10px; color: #4CAF50;">导航</text>
+      </view>
+    </view>
+    
+    <view class="list-item">
+      <view style="display: flex; align-items: center;">
+        <text style="margin-right: 10px;">⏰</text>
+        <text>工作时间</text>
+      </view>
+      <view>
+        {{propertyInfo.workTime || '周一至周日 08:00-20:00'}}
+      </view>
+    </view>
+  </view>
+  
+  <view class="btn-warning" bindtap="notifyProperty">
+    通知物业上门查看
+  </view>
+</view>

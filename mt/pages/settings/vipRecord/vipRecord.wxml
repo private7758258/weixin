@@ -1,0 +1,82 @@
+<view class="container">
+  <!-- 顶部导航栏 -->
+  <view class="page-nav">
+    <view class="nav-back" bindtap="navigateBack">
+      <icon type="left" size="24" color="#333" />
+    </view>
+    <view class="nav-title">会员记录</view>
+    <view class="nav-empty"></view>
+  </view>
+
+  <!-- 当前会员状态（仅会员显示） -->
+  <view class="current-vip-card" wx:if="{{isVip == 1}}">
+    <view class="card-header">
+      <view class="header-title">当前会员状态</view>
+      <view class="header-renew" bindtap="navigateToVipRecharge">
+        <text class="renew-text">立即续费</text>
+        <icon type="right" size="18" color="#07c160" />
+      </view>
+    </view>
+    <view class="card-content">
+      <view class="vip-type">
+        <icon 
+          type="diamond" 
+          size="28" 
+          color="{{vipLevel == 2 ? '#b9f2ff' : '#ffd700'}}" 
+          class="type-icon"
+        />
+        <text class="type-text">
+          {{vipLevel == 2 ? '钻石会员' : '黄金会员'}}
+        </text>
+      </view>
+      <view class="vip-expire">
+        <text class="expire-label">有效期至：</text>
+        <text class="expire-time">{{formatTime(vipExpireTime)}}</text>
+        <text class="expire-tip" wx:if="{{isExpireSoon}}">（即将到期）</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 会员记录列表 -->
+  <view class="record-section">
+    <view class="section-header">
+      <view class="header-text">开通/续费记录</view>
+      <view class="header-count">共 {{recordList.length}} 条</view>
+    </view>
+
+    <!-- 有记录时显示列表 -->
+    <view class="record-list" wx:if="{{recordList.length > 0}}">
+      <view class="record-item" wx:for="{{recordList}}" wx:key="index">
+        <view class="item-left">
+          <view class="item-package">
+            {{item.packageName}}
+          </view>
+          <view class="item-time">
+            {{formatTime(item.createTime)}}
+          </view>
+        </view>
+        <view class="item-right">
+          <view class="item-price">¥{{item.amount.toFixed(2)}}</view>
+          <view class="item-status {{item.status == 1 ? 'success' : 'fail'}}">
+            {{item.status == 1 ? '支付成功' : '支付失败'}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 无记录时显示空状态 -->
+    <view class="empty-record" wx:else>
+      <view class="empty-icon">
+        <icon type="info" size="48" color="#ccc" />
+      </view>
+      <view class="empty-text">暂无会员开通/续费记录</view>
+      <button 
+        class="empty-btn"
+        bindtap="navigateToVipRecharge"
+        color="#07c160"
+      >
+        开通会员
+      </button>
+    </view>
+  </view>
+</view>

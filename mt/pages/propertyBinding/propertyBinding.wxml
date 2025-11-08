@@ -1,0 +1,157 @@
+<view class="container">
+  <!-- 页面标题区域 -->
+  <view class="page-header">
+    <view class="page-title">绑定小区物业</view>
+    <view class="page-desc">请绑定您所在小区的物业信息，方便紧急情况下联系</view>
+  </view>
+
+  <!-- 搜索区域 - 卡片式 -->
+  <view class="search-container">
+    <!-- 搜索输入框 -->
+    <view class="search-box">
+      <icon class="search-icon" type="search" size="28"></icon>
+      <input 
+        class="search-input" 
+        placeholder="搜索小区或物业名称" 
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+      ></input>
+      <button 
+        class="clear-btn" 
+        wx:if="{{searchKeyword}}" 
+        bindtap="clearSearch"
+      >
+        <icon type="clear" size="24"></icon>
+      </button>
+    </view>
+
+    <!-- 搜索按钮组 -->
+    <view class="search-buttons">
+      <button 
+        class="search-btn" 
+        bindtap="searchProperty"
+        loading="{{isSearching}}"
+      >
+        搜索
+      </button>
+      <button 
+        class="location-btn" 
+        bindtap="getLocation"
+        loading="{{isLocating}}"
+      >
+        <icon type="location" size="24" class="location-icon"></icon>
+        附近物业
+      </button>
+    </view>
+  </view>
+
+  <!-- 搜索结果区域 -->
+  <view class="search-result-wrap" wx:if="{{searchKeyword || searchResult.length > 0}}">
+    <!-- 结果标题 -->
+    <view class="search-result-title" wx:if="{{searchResult.length > 0}}">
+      找到 {{searchResult.length}} 个结果
+    </view>
+
+    <!-- 结果列表 -->
+    <view class="result-list" wx:if="{{searchResult.length > 0}}">
+      <view 
+        class="result-item" 
+        wx:for="{{searchResult}}" 
+        wx:key="id"
+        bindtap="selectProperty"
+        data-item="{{item}}"
+      >
+        <view class="result-name">{{item.name}}</view>
+        <view class="result-address">{{item.address}}</view>
+        <view class="result-phone" wx:if="{{item.phone}}">
+          {{item.phone}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 搜索无结果 -->
+    <view class="empty-state" wx:if="{{searchResult.length === 0 && searchKeyword}}">
+      <view class="empty-icon">🔍</view>
+      <view class="empty-text">未找到相关物业信息</view>
+      <view class="empty-hint">请尝试更换关键词或手动填写</view>
+    </view>
+  </view>
+
+  <!-- 分隔线 -->
+  <view class="divider">
+    <view class="line"></view>
+    <view class="text">或手动填写</view>
+    <view class="line"></view>
+  </view>
+
+  <!-- 表单区域 - 卡片式 -->
+  <view class="form-container">
+    <view class="form-item">
+      <view class="form-label">物业名称 <text class="required">*</text></view>
+      <input 
+        class="form-input" 
+        placeholder="请输入物业名称" 
+        value="{{propertyInfo.name}}"
+        bindinput="onNameChange"
+      ></input>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">联系电话 <text class="required">*</text></view>
+      <input 
+        class="form-input" 
+        placeholder="请输入物业电话" 
+        type="number"
+        value="{{propertyInfo.phone}}"
+        bindinput="onPhoneChange"
+        maxlength="15"
+      ></input>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">详细地址</view>
+      <input 
+        class="form-input" 
+        placeholder="请输入物业地址（如XX小区1号楼底商）" 
+        value="{{propertyInfo.address}}"
+        bindinput="onAddressChange"
+      ></input>
+    </view>
+
+    <view class="form-item">
+      <view class="form-label">工作时间</view>
+      <input 
+        class="form-input" 
+        placeholder="例如: 08:00-20:00" 
+        value="{{propertyInfo.workTime}}"
+        bindinput="onWorkTimeChange"
+      ></input>
+    </view>
+
+    <button 
+      class="save-btn" 
+      bindtap="savePropertyInfo"
+      loading="{{isSaving}}"
+      disabled="{{!propertyInfo.name || !propertyInfo.phone}}"
+    >
+      保存物业信息
+    </button>
+  </view>
+
+  <!-- 热门推荐（仅无搜索关键词且无结果时显示） -->
+  <view class="hot-wrap" wx:if="{{!searchKeyword && searchResult.length === 0}}">
+    <view class="hot-title">热门物业推荐</view>
+    <view class="hot-list">
+      <view 
+        class="hot-item" 
+        wx:for="{{hotProperties}}" 
+        wx:key="id"
+        bindtap="selectProperty"
+        data-item="{{item}}"
+      >
+        <view class="hot-name">{{item.name}}</view>
+        <view class="hot-address">{{item.address}}</view>
+      </view>
+    </view>
+  </view>
+</view>

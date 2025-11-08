@@ -1,0 +1,62 @@
+{
+  "window": {
+    "navigationBarTitleText": "小区管理",
+    "navigationBarBackgroundColor": "#fff"
+  },
+  "requiredPrivateInfos": [
+    "getLocation",  
+    "chooseLocation"
+  ],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "为了帮您快速定位小区位置，提供更精准的服务"
+    }
+  },
+  "pages": [
+    "pages/settings/settings",
+    "pages/index/index",
+    "pages/property/property",
+    "pages/history/history",
+    "pages/propertyBinding/propertyBinding",
+    "pages/editProperty/editProperty",
+    "pages/history/alarmDetail/alarmDetail",
+    "pages/settings/myCommunities/myCommunities",
+    "pages/settings/addContact/addContact",
+    "pages/settings/contacts/contacts",
+    "pages/settings/suggestionBox/suggestionBox",
+    "pages/settings/aboutUs/aboutUs",
+    "pages/settings/contactSettings/contactSettings",
+    "pages/settings/communityInfo/communityInfo",
+    "pages/settings/deviceBinding/deviceBinding",
+    "pages/settings/vipRecord/vipRecord",
+    "pages/settings/vipBenefits/vipBenefits",
+    "pages/settings/vipAccount/vipAccount"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4CAF50",
+    "navigationBarTitleText": "安全监护",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#4CAF50",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "监控首页"
+      },
+     
+      {
+        "pagePath": "pages/history/history",
+        "text": "历史记录"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "我的设置"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

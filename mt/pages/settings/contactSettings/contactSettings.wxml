@@ -1,0 +1,185 @@
+<view class="container">
+  <!-- 页面说明 -->
+  <view class="page-intro">
+    <view class="intro-title">通知设置说明</view>
+    <view class="intro-content">
+      配置告警发生时的通知方式和联系人通知顺序，系统将按照设置的顺序依次紧急联系人发送通知
+    </view>
+  </view>
+
+  <!-- 通知方式设置 -->
+  <view class="settings-card">
+    <view class="card-title">通知方式</view>
+    
+    <view class="setting-item">
+      <view class="item-icon">
+        <icon type="phone" size="26" color="#07c160" />
+      </view>
+      <view class="item-info">
+        <view class="item-name">电话通知</view>
+        <view class="item-desc">通过电话通话方式拨打电话通知紧急联系人</view>
+      </view>
+      <view class="item-control">
+        <switch 
+          checked="{{notificationMethods.phoneNotify}}" 
+          bindchange="onPhoneChange"
+          color="#07c160"
+        />
+      </view>
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-icon">
+        <icon type="message" size="26" color="#07c160" />
+      </view>
+      <view class="item-info">
+        <view class="item-name">短信通知</view>
+        <view class="item-desc">发送短信告知紧急紧急联系人推送告警信息</view>
+      </view>
+      <view class="item-control">
+        <switch 
+          checked="{{notificationMethods.smsNotify}}" 
+          bindchange="onSmsChange"
+          color="#07c160"
+        />
+      </view>
+    </view>
+    
+    <view class="setting-item">
+      <view class="item-icon">
+        <icon type="weixin" size="26" color="#07c160" />
+      </view>
+      <view class="item-info">
+        <view class="item-name">微信通知</view>
+        <view class="item-desc">通过微信微信公众号公众号推送告警信息到紧急联系人微信</view>
+      </view>
+      <view class="item-control">
+        <switch 
+          checked="{{notificationMethods.wechatNotify}}" 
+          bindchange="onWechatChange"
+          color="#07c160"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 通知间隔设置 -->
+  <view class="settings-card">
+    <view class="card-title">通知间隔</view>
+    
+    <view class="setting-item">
+      <view class="item-icon">
+        <icon type="clock" size="26" color="#07c160" />
+      </view>
+      <view class="item-info">
+        <view class="item-name">联系人通知间隔</view>
+        <view class="item-desc">上一位联系人联系人联系人未响应后，间隔下一位联系人发送通知的时间</view>
+      </view>
+      <view class="item-control">
+        <picker 
+          mode="selector" 
+          value="{{intervalIndex}}" 
+          range="{{intervalOptions}}"
+          bindchange="onIntervalChange"
+        >
+          <view class="picker-view">{{intervalOptions[intervalIndex]}}</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系人通知顺序 -->
+  <view class="settings-card">
+    <view class="card-title">
+      联系人通知顺序
+      <view class="add-contact" bindtap="navigateToAddContact">
+        <icon type="add" size="24" color="#07c160" />
+        <text>添加联系人</text>
+      </view>
+    </view>
+    
+    <view wx:if="{{contacts.length === 0}}" class="empty-state">
+      <image 
+        src="https://picsum.photos/seed/contact/120/120" 
+        mode="widthFix" 
+        class="empty-img"
+        alt="无联系人图标"
+      />
+      <view class="empty-text">暂无紧急联系人，请先添加</view>
+    </view>
+    <view wx:else class="contacts-list">
+
+
+
+      <view 
+      class="contact-item" 
+      wx:for="{{contacts}}" 
+      wx:key="id" 
+      data-index="{{index}}"
+      data-id="{{item.id}}"
+      bindlongpress="onContactLongPress"
+    >
+      <!-- 顺序号（与notifyOrder关联，而非单纯index） -->
+      <view class="order-number">{{item.notifyOrder}}</view>
+
+      <!-- 联系人信息 -->
+      <view class="contact-info">
+        <view class="contact-name">{{item.contactName}}</view>
+        <view class="contact-phone">{{item.contactPhone}}</view>
+        <view class="contact-relation">{{item.contactRelation}}</view>
+      </view>
+
+      <!-- 操作按钮组 -->
+      <view class="contact-handle">
+        <!-- 上移按钮：首项（notifyOrder=1）禁用 -->
+        <button 
+          class="move-btn up-btn {{item.notifyOrder === 1 ? 'btn-disabled' : ''}}"
+          bindtap="moveContactUp"
+          data-id="{{item.id}}"
+          data-notify-order="{{item.notifyOrder}}"
+          disabled="{{item.notifyOrder === 1}}" 
+        >
+          ↑
+        </button>
+
+        <!-- 下移按钮：末项（notifyOrder=contacts.length）禁用 -->
+        <button 
+          class="move-btn down-btn {{item.notifyOrder === contacts.length ? 'btn-disabled' : ''}}"
+          bindtap="moveContactDown"
+          data-id="{{item.id}}"
+          data-notify-order="{{item.notifyOrder}}"
+          disabled="{{item.notifyOrder === contacts.length}}" 
+        >
+          ↓
+        </button>
+
+        <!-- 删除按钮 -->
+        <icon 
+          type="delete" 
+          size="26" 
+          color="#ff4d4f" 
+          bindtap="deleteContact" 
+          data-id="{{item.id}}"
+        />
+
+        <!-- 拖动图标 -->
+        <icon 
+          type="menu" 
+          size="26" 
+          color="#666" 
+          class="drag-icon"
+        />
+      </view>
+    </view>
+
+
+
+    </view>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-btn" bindtap="saveSettings">
+    保存设置
+  </view>
+</view>
+    

@@ -1,0 +1,127 @@
+<view class="container">
+  <!-- 页面头部 -->
+  <view class="page-header">
+    <view class="back-btn" bindtap="navigateBack">
+      <icon type="back" size="24" color="#333"></icon>
+    </view>
+    <view class="page-title">会员充值</view>
+    <view class="empty-space"></view>
+  </view>
+
+  <!-- 会员状态提示 -->
+  <view class="vip-status-tip" wx:if="{{userInfo.isVip}}">
+    <view class="tip-content">
+      <icon type="info" size="16" color="#07c160"></icon>
+      <text>当前为{{userInfo.vipLevel == 1 ? '黄金' : '钻石'}}会员，有效期至{{formatTime(userInfo.vipExpireTime)}}</text>
+    </view>
+  </view>
+
+  <!-- 套餐选择标签 -->
+  <view class="package-tabs">
+    <view 
+      class="tab-item {{activeTab === 'gold' ? 'tab-active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="gold"
+    >
+      黄金会员
+    </view>
+    <view 
+      class="tab-item {{activeTab === 'diamond' ? 'tab-active' : ''}}" 
+      bindtap="switchTab" 
+      data-tab="diamond"
+    >
+      钻石会员
+    </view>
+  </view>
+
+  <!-- 套餐列表（动态渲染后端数据） -->
+  <view class="package-list">
+    <!-- 黄金会员套餐（level=1） -->
+    <view wx:if="{{activeTab === 'gold'}}">
+      <view 
+        class="package-card {{selectedPackageId === item.packageId ? 'package-selected' : ''}}" 
+        wx:for="{{packages.gold}}" 
+        wx:key="packageId"
+        bindtap="selectPackage" 
+        data-packageid="{{item.packageId}}"
+      >
+        <view class="package-header">
+          <view class="package-name">{{item.packageName}}</view>
+          <view class="package-price">¥{{item.price}}<span class="price-unit">/{{item.duration}}{{item.unit}}</span></view>
+        </view>
+        <!-- 优惠提示（仅季度/年度显示） -->
+        <view class="package-save" wx:if="{{item.duration > 1}}">
+          节省¥{{item.saveAmount.toFixed(1)}}，平均每月¥{{item.averagePrice.toFixed(1)}}
+        </view>
+        <!-- 权益列表（根据会员等级动态匹配） -->
+        <view class="package-benefits">
+          <view class="benefit-item" wx:for="{{item.benefits}}" wx:key="index">
+            <icon type="success" size="16" color="#07c160"></icon>
+            <text>{{item}}</text>
+          </view>
+        </view>
+        <!-- 套餐标签（最受欢迎/性价比高） -->
+        <view class="package-tag" wx:if="{{packageTags[item.packageId]}}">
+          {{packageTags[item.packageId]}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 钻石会员套餐（level=2） -->
+    <view wx:if="{{activeTab === 'diamond'}}">
+      <view 
+        class="package-card {{selectedPackageId === item.packageId ? 'package-selected' : ''}}" 
+        wx:for="{{packages.diamond}}" 
+        wx:key="packageId"
+        bindtap="selectPackage" 
+        data-packageid="{{item.packageId}}"
+      >
+        <view class="package-header">
+          <view class="package-name">{{item.packageName}}</view>
+          <view class="package-price">¥{{item.price}}<span class="price-unit">/{{item.duration}}{{item.unit}}</span></view>
+        </view>
+        <!-- 优惠提示（仅季度/年度显示） -->
+        <view class="package-save" wx:if="{{item.duration > 1}}">
+          节省¥{{item.saveAmount.toFixed(1)}}，平均每月¥{{item.averagePrice.toFixed(1)}}
+        </view>
+        <!-- 权益列表（根据会员等级动态匹配） -->
+        <view class="package-benefits">
+          <view class="benefit-item" wx:for="{{item.benefits}}" wx:key="index">
+            <icon type="success" size="16" color="#07c160"></icon>
+            <text>{{item}}</text>
+          </view>
+        </view>
+        <!-- 套餐标签（最受欢迎/性价比高） -->
+        <view class="package-tag" wx:if="{{packageTags[item.packageId]}}">
+          {{packageTags[item.packageId]}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 购买按钮（动态显示选中套餐价格） -->
+  <view class="buy-section">
+    <view class="price-info">
+      <text class="price-label">应付金额：</text>
+      <text class="price-value">¥{{selectedPackageInfo.price || 0}}</text>
+    </view>
+    <button 
+      class="buy-btn" 
+      bindtap="confirmPurchase"
+      disabled="{{!selectedPackageId}}"
+    >
+      {{userInfo.isVip ? '立即续费' : '立即开通'}}
+    </button>
+  </view>
+
+  <!-- 会员权益说明 -->
+  <view class="benefits-desc">
+    <view class="desc-title">会员权益说明</view>
+    <view class="desc-content">
+      <text>1. 会员服务从支付成功后开始计算有效期</text>
+      <text>2. 若已是会员，新购买的会员时长将自动叠加</text>
+      <text>3. 购买后可在"会员记录"中查看订单详情</text>
+      <text>4. 如有疑问，请联系客服：400-123-4567</text>
+    </view>
+  </view>
+</view>

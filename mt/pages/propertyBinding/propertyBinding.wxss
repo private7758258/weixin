@@ -1,0 +1,326 @@
+/* 修复：移除 * 通配符，改用小程序支持的选择器重置样式 */
+view, input, button, icon, text {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 页面容器 */
+.container {
+  padding: 24rpx 30rpx;
+  min-height: 100vh;
+  background-color: #F5F7FA;
+}
+
+/* 页面标题区域 */
+.page-header {
+  margin-bottom: 36rpx;
+  text-align: center;
+}
+
+.page-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #2D3748;
+  margin-bottom: 12rpx;
+}
+
+.page-desc {
+  font-size: 24rpx;
+  color: #718096;
+  max-width: 600rpx;
+  margin: 0 auto;
+}
+
+/* 搜索区域 - 卡片式设计 */
+.search-container {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 30rpx;
+}
+
+/* 搜索输入框 */
+.search-box {
+  display: flex;
+  align-items: center;
+  background: #F7FAFC;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  height: 72rpx;
+  margin-bottom: 20rpx;
+}
+
+.search-icon {
+  color: #A0AEC0;
+  margin-right: 16rpx;
+}
+
+.search-input {
+  flex: 1;
+  font-size: 26rpx;
+  color: #2D3748;
+  background: transparent;
+  height: 100%;
+  border: none; /* 清除输入框默认边框 */
+}
+
+.search-input::placeholder {
+  color: #A0AEC0;
+}
+
+/* 清除按钮样式：无边框、无背景、仅保留图标交互 */
+.clear-btn {
+  /* 清除默认内边距/外边距 */
+  padding: 0;
+  margin: 0;
+  /* 清除背景和边框（重点：移除所有线条） */
+  background: transparent;
+  border: none; /* 彻底清除默认边框 */
+  outline: none; /* 清除点击时的默认聚焦边框 */
+  /* 图标颜色 */
+  color: #A0AEC0;
+  /* 控制点击区域大小（避免图标过小难点击） */
+  width: 40rpx;
+  height: 40rpx;
+  /* 居中图标 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 清除小程序button默认样式影响 */
+}
+
+/* 清除小程序button自带的伪元素边框（关键！） */
+.clear-btn::after {
+  content: none; /* 完全移除伪元素，避免默认边框 */
+  border: none;
+}
+
+/* 点击反馈（可选，增强交互） */
+.clear-btn:active {
+  color: #718096; /* 点击时颜色加深 */
+}
+
+/* 搜索按钮组 */
+.search-buttons {
+  display: flex;
+  gap: 20rpx;
+}
+
+.search-btn, .location-btn {
+  flex: 1;
+  height: 72rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+}
+
+/* 主按钮样式 */
+.search-btn {
+  background: #4285F4;
+  color: #FFFFFF;
+}
+
+.search-btn::after {
+  border: none;
+}
+
+/* 次要按钮样式 */
+.location-btn {
+  background: #FFFFFF;
+  color: #4285F4;
+  border: 2rpx solid #E6EEFF;
+}
+
+.location-btn::after {
+  border: none;
+}
+
+.location-icon {
+  margin-right: 8rpx;
+  vertical-align: middle;
+}
+
+/* 搜索结果区域 */
+.search-result-wrap {
+  margin-bottom: 30rpx;
+}
+
+.search-result-title {
+  font-size: 26rpx;
+  color: #2D3748;
+  font-weight: 500;
+  margin-bottom: 16rpx;
+}
+
+/* 结果列表 - 卡片式 */
+.result-list, .hot-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.result-item, .hot-item {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* 卡片 hover 交互 */
+.result-item:active, .hot-item:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+/* 结果项内容 */
+.result-name, .hot-name {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2D3748;
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.result-address, .hot-address {
+  font-size: 24rpx;
+  color: #718096;
+  margin-bottom: 12rpx;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.result-phone {
+  font-size: 24rpx;
+  color: #4285F4;
+  display: flex;
+  align-items: center;
+}
+
+.result-phone::before {
+  content: "📞";
+  margin-right: 8rpx;
+}
+
+/* 分隔线 - 中间文字样式 */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 40rpx 0;
+}
+
+.line {
+  flex: 1;
+  height: 2rpx;
+  background: #E2E8F0;
+}
+
+.divider .text {
+  font-size: 22rpx;
+  color: #A0AEC0;
+  padding: 0 20rpx;
+  white-space: nowrap;
+}
+
+/* 表单区域 - 卡片式 */
+.form-container {
+  background: #FFFFFF;
+  border-radius: 20rpx;
+  padding: 30rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+  margin-bottom: 30rpx;
+}
+
+/* 表单项 */
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 26rpx;
+  color: #2D3748;
+  margin-bottom: 12rpx;
+}
+
+.required {
+  color: #F56565;
+}
+
+.form-input {
+  width: 100%;
+  height: 72rpx;
+  background: #F7FAFC;
+  border-radius: 12rpx;
+  padding: 0 20rpx;
+  font-size: 26rpx;
+  color: #2D3748;
+  border: none;
+}
+
+.form-input::placeholder {
+  color: #A0AEC0;
+}
+
+/* 保存按钮 */
+.save-btn {
+  width: 100%;
+  height: 88rpx;
+  background: #4285F4;
+  color: #FFFFFF;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  margin-top: 16rpx;
+}
+
+.save-btn::after {
+  border: none;
+}
+
+/* 热门推荐区域 */
+.hot-wrap {
+  margin-top: 10rpx;
+}
+
+.hot-title {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #2D3748;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+}
+
+.hot-title::before {
+  content: "🔥";
+  margin-right: 12rpx;
+  font-size: 32rpx;
+}
+
+/* 空状态（搜索无结果时） */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #A0AEC0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 26rpx;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 22rpx;
+}

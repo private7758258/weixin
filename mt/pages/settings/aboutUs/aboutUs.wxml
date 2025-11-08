@@ -1,0 +1,205 @@
+<!-- 页面容器 -->
+<view class="page-container">
+  <!-- 顶部导航栏（复用小程序原生导航栏，此处为页面内标题区） -->
+  <view class="page-header">
+    <text class="header-main">智慧安全监控系统</text>
+    <text class="header-sub">连接设备与服务，守护每一份安全</text>
+    <view class="developer-badge">个人开发者 · 诚邀合作</view>
+  </view>
+
+  <!-- 项目核心定位 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">一、项目核心定位</text>
+    </view>
+    <view class="section-content">
+      <text class="content-p">本项目聚焦“轻量化智慧安全服务”，核心是将家用摄像头、人体传感器等主流监控设备统一接入小程序系统，打破传统监控“只看不管”的局限，实现“实时监控→智能告警→快速响应”的全流程闭环。</text>
+      <text class="content-p">重点解决老人照护（如摔倒检测）、居家安全（如门窗异常）等刚需场景，同时支持用户手动一键告警，通过多渠道通知确保风险及时处置，让安全服务更主动、更高效。</text>
+    </view>
+  </view>
+
+  <!-- 核心功能模块 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">二、核心功能模块</text>
+    </view>
+    <view class="function-list">
+      <!-- 功能1：设备接入 -->
+      <view class="function-card">
+        <view class="card-icon">
+          <text class="icon-text">01</text>
+        </view>
+        <view class="card-content">
+          <text class="card-title">多设备兼容接入</text>
+          <text class="card-desc">无需更换现有设备，支持有线/无线摄像头、人体传感器等10+主流品牌，通过标准化接口1分钟完成配置，降低用户门槛。</text>
+        </view>
+      </view>
+
+      <!-- 功能2：实时监控 -->
+      <view class="function-card">
+        <view class="card-icon">
+          <text class="icon-text">02</text>
+        </view>
+        <view class="card-content">
+          <text class="card-title">实时监控查看</text>
+          <text class="card-desc">小程序内随时随地查看设备实时画面，支持画面缩放、历史回放（需设备支持）、多设备切换，远程掌握家中/老人情况。</text>
+        </view>
+      </view>
+
+      <!-- 功能3：智能告警（被动） -->
+      <view class="function-card">
+        <view class="card-icon">
+          <text class="icon-text">03</text>
+        </view>
+        <view class="card-content">
+          <text class="card-title">智能被动告警</text>
+          <text class="card-desc">联动设备传感器自动触发告警，核心场景：</text>
+          <view class="scene-tag-group">
+            <text class="scene-tag">老人摔倒检测</text>
+            <text class="scene-tag">长时间无活动</text>
+            <text class="scene-tag">门窗异常开启</text>
+            <text class="scene-tag">设备离线告警</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 功能4：手动告警（主动） -->
+      <view class="function-card">
+        <view class="card-icon">
+          <text class="icon-text">04</text>
+        </view>
+        <view class="card-content">
+          <text class="card-title">一键主动告警</text>
+          <text class="card-desc">用户遇紧急情况（如突发疾病、意外），点击小程序“告警按钮”即可主动触发通知，操作简单无需学习。</text>
+        </view>
+      </view>
+
+      <!-- 功能5：多渠道通知 -->
+      <view class="function-card">
+        <view class="card-icon">
+          <text class="icon-text">05</text>
+        </view>
+        <view class="card-content">
+          <text class="card-title">多渠道通知触达</text>
+          <text class="card-desc">告警后同步通知指定人员，确保信息不遗漏：</text>
+          <view class="notify-list">
+            <view class="notify-item">
+              <icon class="notify-icon" type="success" size="20"/>
+              <text class="notify-text">小程序震动+弹窗</text>
+            </view>
+            <view class="notify-item">
+              <icon class="notify-icon" type="success" size="20"/>
+              <text class="notify-text">短信实时通知</text>
+            </view>
+            <view class="notify-item">
+              <icon class="notify-icon" type="success" size="20"/>
+              <text class="notify-text">自动电话拨号</text>
+            </view>
+            <view class="notify-item">
+              <icon class="notify-icon" type="success" size="20"/>
+              <text class="notify-text">多级备用通知</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 市场前景 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">三、项目市场前景</text>
+    </view>
+    <view class="prospect-grid">
+      <!-- 前景1：需求痛点 -->
+      <view class="prospect-item">
+        <text class="prospect-title">需求明确</text>
+        <text class="prospect-desc">2023年我国60岁以上人口超2.9亿，空巢老人照护、独居人群居家安全需求迫切，轻量化安全系统缺口大。</text>
+      </view>
+      <!-- 前景2：商业模式 -->
+      <view class="prospect-item">
+        <text class="prospect-title">盈利多元</text>
+        <text class="prospect-desc">基础服务免费（广告分成）、增值服务订阅（高级告警包）、设备合作分成、B端（社区/养老机构）定制服务。</text>
+      </view>
+      <!-- 前景3：竞争优势 -->
+      <view class="prospect-item">
+        <text class="prospect-title">差异显著</text>
+        <text class="prospect-desc">无需换设备、操作轻量化（免APP）、聚焦“告警-响应”闭环，比传统安防系统更贴近个人/家庭用户。</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 合作与建议征集 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">四、诚邀合作与建议</text>
+    </view>
+    <view class="coop-tabs">
+      <!-- 投资人合作 -->
+      <view class="coop-tab">
+        <text class="tab-title">致投资人</text>
+        <text class="tab-content">现寻求种子轮/天使轮投资，用于设备适配研发、试点验证、团队搭建，预计12-15个月实现规模化增长，24个月盈利。</text>
+        <button class="coop-btn" bindtap="toInvestorContact">联系对接</button>
+      </view>
+
+      <!-- 开发者合作 -->
+      <view class="coop-tab">
+        <text class="tab-title">致开发者</text>
+        <text class="tab-content">诚邀后端（接口优化）、算法（摔倒检测）、前端（老年友好交互）开发者，可技术入股/兼职开发，共享项目收益。</text>
+        <button class="coop-btn" bindtap="toDeveloperJoin">加入我们</button>
+      </view>
+
+      <!-- 用户建议 -->
+      <view class="coop-tab">
+        <text class="tab-title">致用户</text>
+        <text class="tab-content">征集功能需求（如用药提醒）、体验优化、场景补充建议，优秀建议可获“高级告警包”免费体验。</text>
+        <button class="coop-btn" bindtap="toSuggestForm">提交建议</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 项目进度 -->
+  <view class="section">
+    <view class="section-title">
+      <text class="title-text">五、当前进度</text>
+    </view>
+    <view class="progress-list">
+      <view class="progress-item">
+        <icon class="progress-icon" type="success_circle" size="22"/>
+        <text class="progress-text">已完成：小程序框架开发、2款摄像头接入测试、短信通知调试</text>
+      </view>
+      <view class="progress-item">
+        <icon class="progress-icon" type="waiting_circle" size="22"/>
+        <text class="progress-text">待推进：3个月内完成10+设备适配、2个月优化摔倒检测算法</text>
+      </view>
+      <view class="progress-item">
+        <icon class="progress-icon" type="waiting_circle" size="22"/>
+        <text class="progress-text">计划：4个月内启动社区试点，定期更新“项目动态”（点击查看）</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部信息 -->
+  <view class="page-footer">
+    <text class="footer-text">智慧安全监控系统 · 守护每一份安心</text>
+    <text class="footer-update">最后更新：2024年5月</text>
+  </view>
+</view>
+
+<!-- 联系信息弹窗 -->
+<view class="modal-mask" wx:if="{{showContactModal}}" bindtap="closeModal"></view>
+<view class="modal-container" wx:if="{{showContactModal}}">
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">联系信息</text>
+      <text class="modal-close" bindtap="closeModal">×</text>
+    </view>
+    <view class="modal-body">
+      <text class="contact-label">请复制以下信息进行联系：</text>
+      <view class="contact-info">
+        <text>{{contactInfo}}</text>
+        <button class="copy-btn" bindtap="copyContactInfo">复制</button>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,66 @@
+<view class="page-container">
+  <!-- 顶部标题栏 -->
+  <view class="page-header">
+    <text class="header-title">我的房产</text>
+    <text class="header-desc">管理您的所有小区房产信息</text>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="gotoAddCommunity">
+    <view class="add-icon">+</view>
+    <text class="add-text">添加新房产</text>
+  </view>
+
+  <!-- 房产列表 -->
+  <view class="communities-list">
+    <!-- 空状态：无房产时显示 -->
+    <view class="empty-state" wx:if="{{communities.length === 0}}">
+      <view class="empty-icon">🏠</view>
+      <text class="empty-text">暂无房产信息</text>
+      <text class="empty-hint">点击下方按钮添加您的房产</text>
+    </view>
+
+    <!-- 房产项：有房产时循环展示 -->
+    <view class="community-card" 
+          wx:for="{{communities}}" 
+          wx:key="id" 
+          data-id="{{item.id}}"
+          bindtap="viewCommunityDetail">
+      <!-- 卡片头部 -->
+      <view class="card-header">
+        <text class="community-name">{{item.name}}</text>
+        <view class="card-actions">
+          <text class="edit-btn" bindtap="gotoEditCommunity" 
+            data-id="{{item.id}}" >编辑</text>
+          <text class="delete-btn" bindtap="showDeleteConfirm" 
+            data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+      
+      <!-- 卡片内容 -->
+      <view class="card-content">
+        <view class="info-row">
+          <text class="info-label">地址：</text>
+          <text class="info-value">{{item.address}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">房号：</text>
+          <text class="info-value">{{item.building}} {{item.unit}} {{item.room}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.propertyName}}">
+          <text class="info-label">物业：</text>
+          <text class="info-value">{{item.propertyName}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.propertyTel}}">
+          <text class="info-label">电话：</text>
+          <text class="info-value">{{item.propertyTel}}</text>
+        </view>
+      </view>
+      
+      <!-- 卡片底部 -->
+      <view class="card-footer">
+        <text class="create-time">{{item.createTime}}</text>
+      </view>
+    </view>
+  </view>
+</view>

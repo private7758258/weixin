@@ -1,0 +1,109 @@
+<view class="container">
+
+  <!-- 筛选区域 -->
+  <view class="filter-container">
+    <!-- 类型筛选 -->
+    <view class="filter-row">
+      <view class="filter-label">告警类型:</view>
+      <view class="type-filters">
+        <view class="type-filter {{filter.type === 0 ? 'active' : ''}}" bindtap="onChangeType" data-type="0">全部</view>
+        <view class="type-filter {{filter.type === 2 ? 'active' : ''}}" bindtap="onChangeType" data-type="2">摔倒告警</view>
+        <view class="type-filter {{filter.type === 1 ? 'active' : ''}}" bindtap="onChangeType" data-type="1">手动求助</view>
+      </view>
+    </view>
+
+    <!-- 日期筛选 -->
+    <view class="filter-row">
+      <view class="filter-label">日期范围:</view>
+      <view class="date-picker-container">
+        <picker mode="date" value="{{filter.startTime}}" end="{{filter.endTime}}" bindchange="onStartDateChange">
+          <view class="date-view">{{filter.startTime}}</view>
+        </picker>
+      </view>
+      <view class="date-picker-container">
+        <picker mode="date" value="{{filter.endTime}}" start="{{filter.startTime}}" end="{{maxDate}}" bindchange="onEndDateChange">
+          <view class="date-view">{{filter.endTime}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 筛选操作 -->
+    <view class="filter-actions">
+      <button class="clear-filter-btn" bindtap="clearFilters">清空筛选</button>
+      <view class="result-count">共 {{totalCount}} 条记录</view>
+    </view>
+  </view>
+
+  <!-- 告警列表 -->
+  <view class="alarm-list">
+    <!-- 加载状态 -->
+    <view wx:if="{{isLoading && alarmList.length === 0}}" class="loading-view">
+      <view class="loading-spinner"></view>
+      <view class="loading-text">加载中...</view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{!isLoading && alarmList.length === 0}}" class="empty-view">
+      <image class="empty-img" 
+             src="https://picsum.photos/seed/alarmempty/200/200" 
+             mode="widthFix"
+             alt="没有告警记录的图标"
+             binderror="handleImageError">
+      </image>
+      <view class="empty-text">暂无告警历史记录</view>
+    </view>
+
+    <!-- 告警记录列表 -->
+    <view wx:for="{{alarmList}}" wx:key="id" class="alarm-item" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="alarm-header">
+        <view class="alarm-type {{item.alarmType === 2 ? 'type-fall' : 'type-help'}}">
+          {{item.alarmTypeDesc}}
+        </view>
+        <view class="alarm-time">{{item.createTime}}</view>
+      </view>
+
+      <view class="alarm-content">
+        <view class="alarm-location">
+          <icon class="location-icon" type="location" size="24" color="#666" />
+          {{item.location}}
+        </view>
+        <view class="alarm-desc">{{item.description}}</view>
+
+        <!-- 告警图片 -->
+        <view class="alarm-images" wx:if="{{item.images && item.images.length > 0}}">
+          <view class="image-item" wx:for="{{item.images.slice(0, 3)}}" wx:key="index" 
+                bindtap="previewImage" data-item="{{item}}" data-index="{{index}}" catchtap="stopPropagation">
+            <image class="alarm-img" src="{{item}}" mode="cover" alt="告警现场图片" binderror="handleImageError" />
+            <view class="more-tag" wx:if="{{item.images.length > 3 && index === 2}}">
+              +{{item.images.length - 3}}
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="alarm-status">
+        <view class="status-tag {{item.alarmStatus === 0 ? 'status-handled' : 'status-pending'}}">
+          {{item.alarmStatusDesc}}
+        </view>
+        <view class="handler-info" wx:if="{{item.alarmStatus === 1}}">
+          处理人: {{item.handler}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{hasMoreData && !isLoading && alarmList.length > 0}}" class="load-more" bindtap="loadMore">
+      <view class="load-more-text">加载更多</view>
+    </view>
+    <!-- 没有更多数据 -->
+    <view wx:if="{{!hasMoreData && alarmList.length > 0}}" class="no-more">
+      没有更多数据了
+    </view>
+  </view>
+
+  <!-- 清空历史记录按钮 -->
+  <button wx:if="{{alarmList.length > 0}}" class="clear-history-btn" bindtap="clearHistory">
+    清空历史记录
+  </button>
+</view>
+    

@@ -1,0 +1,105 @@
+<view class="container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-view">
+    <view class="loading-spinner"></view>
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:if="{{!isLoading && error}}" class="error-view">
+    <image class="error-img" src="/images/error.png" mode="widthFix" />
+    <view class="error-text">加载告警详情失败</view>
+    <button class="retry-btn" bindtap="reloadData">重新加载</button>
+  </view>
+
+  <!-- 详情内容 -->
+  <view wx:if="{{!isLoading && !error && alarmInfo}}" class="detail-content">
+
+
+    <!-- 基本信息 -->
+    <view class="basic-info">
+      <view class="info-row">
+        <view class="info-label">告警类型</view>
+        <view class="info-value">
+          <view class="type-tag {{alarmInfo.type === 'fall' ? 'type-fall' : 'type-help'}}">
+            {{alarmInfo.alarmTypeDesc}}
+          </view>
+        </view>
+      </view>
+      
+      <view class="info-row">
+        <view class="info-label">告警状态</view>
+        <view class="info-value">
+          <view class="status-tag {{alarmInfo.alarmType === 1 ? 'status-handled' : 'status-pending'}}">
+            {{alarmInfo.alarmStatusDesc}}
+          </view>
+        </view>
+      </view>
+      
+      <view class="info-row">
+        <view class="info-label">发生地点</view>
+        <view class="info-value">{{alarmInfo.location}}</view>
+      </view>
+      
+      <view class="info-row" >
+        <view class="info-label">处理人员</view>
+        <view class="info-value">
+          {{alarmInfo.handler}}
+          <button class="call-btn" bindtap="makeCall" size="mini">
+            {{alarmInfo.handlerPhone}}
+            <icon type="phone" size="24" color="#07c160" />
+          </button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时间线 -->
+    <view class="timeline-section">
+      <view class="section-title">处理时间线</view>
+      <view class="timeline">
+        <!-- 告警发生 -->
+        <view class="timeline-item first-item" wx:for="{{timelines}}"  wx:key="id">
+          <view class="timeline-node node-active"></view>
+          <view class="timeline-line"></view>
+          <view class="timeline-content">
+            <view class="timeline-title">{{item.timelineName}}</view>
+            <view class="timeline-time" >{{item.timelineDesc}}</view>
+            <view class="timeline-desc">{{item.timelineTime}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 时间统计 -->
+    <view class="stats-section" wx:if="{{alarmInfo.arriveTime != null && alarmInfo.onSiteTime != null }}">
+      <view class="section-title">处理时间统计</view>
+      <view class="stats-grid">
+        <view class="stats-item">
+          <view class="stats-label">告警到上门时间</view>
+          <view class="stats-value">{{timeStats.alarmToArrive}}</view>
+        </view>
+        <view class="stats-item">
+          <view class="stats-label">处理到完成时间</view>
+          <view class="stats-value">{{timeStats.handleToComplete}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 相关图片 -->
+    <view class="images-section" wx:if="{{images && images.length > 0}}">
+      <view class="section-title">相关图片</view>
+      <view class="images-grid">
+        <view class="image-item" wx:for="{{images}}" wx:key="index" bindtap="previewImage" data-index="{{index}}">
+          <image class="alarm-img" src="{{item.imageUrl}}" mode="cover" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 处理结果 -->
+    <view class="result-section" wx:if="{{alarmInfo.status === 'handled' && alarmInfo.handleResult}}">
+      <view class="section-title">处理结果</view>
+      <view class="result-content">{{alarmInfo.handleResult}}</view>
+    </view>
+  </view>
+</view>
+    
